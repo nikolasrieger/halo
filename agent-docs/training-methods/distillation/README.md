@@ -12,7 +12,7 @@ Fit a student to a teacher's token-level output distribution. The three methods 
 | Script | `distillation/teacher_distill.py` | `distillation/self_distill.py` | `grpo/online.py --use_sdpg` |
 | Modality | Text + VLM | Text + VLM | Text only |
 
-Use [teacher distillation](teacher-distillation.md) when a separate, stronger teacher is available. With one model and gold answers in the dataset but no generation budget, use [self-distillation](self-distillation.md); with one model, a verifier and a vLLM rollout budget, use [online SDPG](online-sdpg.md).
+Use [teacher distillation](teacher-distillation.md) when a separate, stronger teacher is available. With one model and gold answers in the dataset but no generation budget, use [self-distillation](self-distillation.md); with one model, a verifier and a vLLM rollout budget, use [online SDPG](online-sdpg.md). For a family no rollout server can update, [on-policy rounds](onpolicy-rounds.md) sample in-process and run self-distillation one round at a time.
 
 All three take EP, TP, ETP, EP+TP and EP+ETP on the student. None takes CP or PP: each needs a second whole-model forward that neither the sequence split nor the stage split can reproduce.
 

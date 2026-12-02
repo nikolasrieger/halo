@@ -1,0 +1,51 @@
+# Inkling-2-Mini concise-reasoning self-distillation, one round's training config. The on-policy driver
+# (concise-reasoning-rounds.sh) sets model_name_or_path, dataset and output_dir per round; run alone, this file
+# trains on whatever dataset you give it.
+# Rows: the student's own short, verified reply under the concise instruction. The teacher branch is the same model
+# with the prompt's verified long solution in the hint, so OPD (reverse KL) pulls the short reply toward what the model
+# predicts once it knows the full derivation. L_sft on the same verified rows always applies (no knob turns it off).
+# One GPU at EP1, as examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml; the hint lengthens the teacher branch, so
+# max_length bounds prompt + solution + reply.
+# Launch (one GPU): python scripts/training/distillation/self_distill.py <this config> --report_to=none
+# agent-docs/training-methods/distillation/self-distillation.md, agent-docs/models/inkling2.md#inkling-2-mini
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+# model_init_kwargs: {loop_num_passes: 2}   # the driver's loop_num_passes sets this per round
+
+# --- LoRA on the text tower's attention ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (the driver replaces it) ---
+dataset:
+- data/onpolicy-rounds/round_1/distill.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.02
+
+# --- Self-distillation ---
+sdpg_hint_template: "\n\n[Reference solution, for you only]\n{solution}\n[End of reference] The answer is {answer}. Do NOT mention the reference.\n"
+reference_kl_coef: 0.05   # anchors to the original base, which keeps the untagged default mode where it was
+
+# --- Sequence ---
+max_length: 6144
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer ---
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 1.0
+
+# --- Output ---
+output_dir: checkpoints/self-distill-inkling2-mini-concise
+save_strategy: epoch   # the driver merges the last checkpoint-N adapter
+logging_steps: 1
+seed: 0

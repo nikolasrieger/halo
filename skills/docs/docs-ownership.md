@@ -37,6 +37,7 @@ changes.
 | `halo/rewards/` | `agent-docs/training-methods/grpo/rewards/{README,judge,reward-model,whitecircle}.md`, `agent-docs/training-methods/grpo/online.md`, `agent-docs/training-methods/async-grpo/monitoring.md`, `agent-docs/training-methods/async-grpo/environments/README.md`, `agent-docs/reference/configuration-reference.md` |
 | `halo/trainers/reward/` | `agent-docs/training-methods/reward-modeling.md`, `agent-docs/training-methods/classification.md` |
 | `halo/trainers/distillation/` | `agent-docs/training-methods/distillation/{README,teacher-distillation,self-distillation,online-sdpg}.md` |
+| `halo/entrypoints/onpolicy_rounds.py`, `halo/entrypoints/local_generation.py`, `halo/inference/local_sampling.py` | `agent-docs/training-methods/distillation/onpolicy-rounds.md`, `agent-docs/reference/scripts-reference.md` |
 | `halo/trainers/embedding/` | `agent-docs/training-methods/embedding.md` |
 | any new trainer | `agent-docs/reference/trainer-architecture.md` + new method page + the section `README.md` |
 
