@@ -16,7 +16,9 @@ from halo.entrypoints.onpolicy_rounds import (
     add_onpolicy_rounds_args,
     attach_solutions,
     build_distill_rows,
+    reply_plain_text,
     run_rounds,
+    split_reply,
 )
 
 
@@ -222,6 +224,49 @@ def test_distill_rows_keep_the_shortest_per_prompt():
     ]
     rows = build_distill_rows(samples, {"p": "sol"}, keep_per_prompt=2)
     assert [r["messages"][-1]["content"] for r in rows] == ["a", "c"]
+
+
+_THINKING = "<|message_model|><|content_thinking|>work it out<|end_message|>"
+_TEXT = "<|message_model|><|content_text|>The answer is \\boxed{4}.<|end_message|>"
+
+
+def test_a_sampled_reply_splits_into_reasoning_and_answer_text():
+    assert split_reply(_THINKING + _TEXT) == ("work it out", "The answer is \\boxed{4}.")
+    assert split_reply(_TEXT) == (None, "The answer is \\boxed{4}.")
+    assert split_reply("plain reply") == (None, "plain reply")
+
+
+def test_a_reply_with_a_header_but_not_wholly_messages_raises():
+    with pytest.raises(ValueError, match="not a sequence of thinking and text messages"):
+        split_reply(_THINKING + "stray text")
+
+
+def test_the_hint_is_plain_text_without_control_tokens():
+    assert reply_plain_text(_THINKING + _TEXT) == "work it out\n\nThe answer is \\boxed{4}."
+
+
+def test_distill_rows_store_the_reply_in_the_fields_the_template_renders():
+    sample = {
+        "id": "p",
+        "messages": [{"role": "user", "content": "q"}],
+        "text": _THINKING + _TEXT,
+        "num_tokens": 9,
+        "finished": True,
+        "correct": True,
+        "answer": "4",
+    }
+    (row,) = build_distill_rows([sample], {"p": "sol"}, keep_per_prompt=1)
+    assert row["messages"][-1] == {
+        "role": "assistant",
+        "content": "The answer is \\boxed{4}.",
+        "reasoning_content": "work it out",
+    }
+
+
+def test_solutions_drop_the_control_tokens_of_the_trace():
+    traces = [{"id": "a", "text": _THINKING + _TEXT, "num_tokens": 20, "finished": True, "correct": True}]
+    (row,) = attach_solutions([{"id": "a"}], traces, max_solution_tokens=100)
+    assert row["solution"] == "work it out\n\nThe answer is \\boxed{4}."
 
 
 if __name__ == "__main__":

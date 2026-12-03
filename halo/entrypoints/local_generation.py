@@ -203,6 +203,7 @@ def add_local_sampling_args(parser: argparse.ArgumentParser) -> argparse.Argumen
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--instruction", default=None, help="text appended to every prompt")
     parser.add_argument("--system", default=None, help="a system turn put before every prompt")
+    parser.add_argument("--pad_token", default=None, help="the pad token, for a tokenizer naming none")
     parser.add_argument(
         "--loop_num_passes",
         type=int,

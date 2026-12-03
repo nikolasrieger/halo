@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import random
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -25,11 +26,40 @@ TRAIN_SCRIPT = REPO_ROOT / TRAINING_ROOT / "distillation" / "self_distill.py"
 MERGE_SCRIPT = REPO_ROOT / "scripts" / "after_training" / "merge_peft_adapters.py"
 # Written last in a round's directory: a round holding it is complete and a rerun skips it.
 ROUND_DONE_FILE = "round.json"
+# One message of a sampled Inkling reply: its thinking or its answer text, each opened by a model-turn header.
+_REPLY_MESSAGE = re.compile(r"<\|message_model\|><\|content_(thinking|text)\|>(.*?)<\|end_message\|>", re.DOTALL)
 
 
 def _run(command: Sequence[str]) -> None:
     logger.info(f"Running: {' '.join(command)}")
     subprocess.run(command, check=True)
+
+
+def split_reply(text: str) -> tuple[str | None, str]:
+    """The reasoning and the answer text of a sampled reply: an Inkling reply is a thinking message and a text message
+    behind their turn headers, which the chat template renders from ``reasoning_content`` and ``content``, so each
+    goes into its own field and the re-render is the sampled token sequence. A reply with no turn header is all
+    answer text. Raises on text that holds a header but is not wholly such messages."""
+    if "<|message_model|>" not in text:
+        return None, text
+    reasoning: list[str] = []
+    answer: list[str] = []
+    position = 0
+    for message in _REPLY_MESSAGE.finditer(text):
+        if message.start() != position:
+            break
+        (reasoning if message.group(1) == "thinking" else answer).append(message.group(2))
+        position = message.end()
+    if position != len(text):
+        raise ValueError(f"Sampled reply is not a sequence of thinking and text messages: {text[position:][:80]!r}")
+    return ("".join(reasoning) if reasoning else None), "".join(answer)
+
+
+def reply_plain_text(text: str) -> str:
+    """A sampled reply as plain prose, its turn headers dropped: control tokens in a hint would tokenize as turn
+    markers inside the user turn."""
+    reasoning, answer = split_reply(text)
+    return "\n\n".join(part for part in (reasoning, answer) if part)
 
 
 def attach_solutions(prompts: Sequence[dict], traces: Sequence[dict], max_solution_tokens: int) -> list[dict]:
@@ -42,7 +72,9 @@ def attach_solutions(prompts: Sequence[dict], traces: Sequence[dict], max_soluti
             best = shortest.get(trace["id"])
             if best is None or trace["num_tokens"] < best["num_tokens"]:
                 shortest[trace["id"]] = trace
-    kept = [{**row, "solution": shortest[row["id"]]["text"]} for row in prompts if row["id"] in shortest]
+    kept = [
+        {**row, "solution": reply_plain_text(shortest[row["id"]]["text"])} for row in prompts if row["id"] in shortest
+    ]
     logger.info(f"{len(kept)} of {len(prompts)} prompts have a verified trace of at most {max_solution_tokens} tokens")
     return kept
 
@@ -65,10 +97,14 @@ def build_distill_rows(samples: Sequence[dict], solutions: dict[str, str], keep_
     rows = []
     for prompt_id, kept in by_prompt.items():
         for sample in sorted(kept, key=lambda s: s["num_tokens"])[:keep_per_prompt]:
+            reasoning, answer = split_reply(sample["text"])
+            reply = {"role": "assistant", "content": answer}
+            if reasoning is not None:
+                reply["reasoning_content"] = reasoning
             rows.append(
                 {
                     "id": prompt_id,
-                    "messages": [*sample["messages"], {"role": "assistant", "content": sample["text"]}],
+                    "messages": [*sample["messages"], reply],
                     "answer": sample["answer"],
                     "solution": solutions[prompt_id],
                 }
