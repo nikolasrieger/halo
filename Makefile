@@ -98,7 +98,7 @@ EQUIVALENCE_DOCKER_FLAGS =
 
 .DEFAULT_GOAL := help
 .PHONY: help check-lock lint format precommit test-cpu seed-hf-cache test-gpu-core test-gpu-full test-gpu-vllm test-gpu-sglang bench bench-band \
-        verify-move verify-artifacts verify-ep verify-cp verify-efficiency docs diagrams build-blackwell build-hopper build-vllm build-vllm-inkling2 \
+        verify-move verify-artifacts verify-ep verify-cp verify-efficiency docs diagrams build-blackwell build-hopper build-vllm build-vllm-inkling2 build-vllm-mini \
         build-sglang build-all ecr-public-login push-public-blackwell push-public-hopper push-public-vllm push-public-vllm-inkling2 \
         push-public-sglang push-public-all train up-vllm-inkling2 train-inkling2 clean
 
@@ -294,6 +294,9 @@ build-vllm-inkling2: ## build the Inkling 2 vLLM image halo:vllm-$(VLLM_INKLING2
 	docker build -f Dockerfile.vllm -t halo:vllm-$(VLLM_INKLING2_VERSION) --build-arg VLLM_ENGINE=inkling2 \
 	  --build-arg VERSION=$(VERSION) --build-arg BUILD_DATE=$(BUILD_DATE) \
 	  --build-arg SOURCE_REVISION=$(SOURCE_REVISION) .
+
+build-vllm-mini: ## build the Inkling-2-Mini vLLM image halo:vllm-mini-0.35.0rc1.dev499, the only tag that serves Mini's adapters (Dockerfile.vllm-mini)
+	docker build -f Dockerfile.vllm-mini -t halo:vllm-mini-0.35.0rc1.dev499 .
 
 build-sglang: ## build the SGLang inference image halo:sglang-$(SGLANG_VERSION) (NCCL pinned from uv.lock, matching the training images)
 	docker build -f Dockerfile.sglang -t halo:sglang-$(SGLANG_VERSION) \

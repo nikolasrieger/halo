@@ -11,7 +11,7 @@ import requests
 import torch
 
 from halo.env import parse_flag
-from halo.models.moe.family_specs import INKLING2, INKLING2_ATTENTION_LINEARS
+from halo.models.moe.family_specs import INKLING2, INKLING2_ATTENTION_LINEARS, INKLING2_LOOP
 from halo.weight_sync.chunking import describe_chunk
 from halo.weight_sync.clients.base import (
     CLEANUP_TIMEOUT_S,
@@ -60,7 +60,16 @@ class VLLMWeightSyncClient(WeightSyncClientBase):
     INKLING2_IMAGE = EngineImage(
         tag="halo:vllm-0.1.dev25249", build="0.1.dev25249+gb974b306f", make_target="make build-vllm-inkling2"
     )
-    FAMILY_IMAGES = dict.fromkeys(INKLING2.model_types, INKLING2_IMAGE)
+    # Inkling-2-Mini is served from a newer vLLM build with Halo's attention-adapter mapping (Dockerfile.vllm-mini).
+    MINI_IMAGE = EngineImage(
+        tag="halo:vllm-mini-0.35.0rc1.dev499",
+        build="0.35.0rc1.dev499+gf07ca0633",
+        make_target="make build-vllm-mini",
+    )
+    FAMILY_IMAGES = {
+        **dict.fromkeys(INKLING2.model_types, INKLING2_IMAGE),
+        **dict.fromkeys(INKLING2_LOOP.model_types, MINI_IMAGE),
+    }
     GROUP_HOST_ENV = "VLLM_GROUP_HOST"
     REPORTS_INSTANCE_ID = True
     CHUNK_STAGER = PackedChunkStager

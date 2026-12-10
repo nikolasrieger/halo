@@ -1,0 +1,16 @@
+# Supply a digest-pinned CUDA vLLM image containing the Mini source revision
+# checked by patch_vllm_inkling2_mini_attention.py.
+ARG MINI_VLLM_BASE=vllm/vllm-openai@sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca
+FROM ${MINI_VLLM_BASE}
+
+COPY docker/vllm/patches/patch_vllm_inkling2_mini_attention.py /opt/halo/
+COPY scripts/benchmarks/inkling_mini_rollout/probe.py /opt/halo/
+RUN python3 /opt/halo/patch_vllm_inkling2_mini_attention.py \
+      "$(python3 -c 'from importlib.util import find_spec; print(next(iter(find_spec("vllm").submodule_search_locations)))')"
+
+# probe.py imports the engine's CUDA kernels, so it runs on a GPU host: ``docker run --gpus all <image> python3 /opt/halo/probe.py``.
+
+# Names the engine build on /server_info, which the trainer's preflight matches; no other Halo patch applies to it.
+COPY docker/vllm/patches/vllm_image_identity_patch.py docker/vllm/patches/sitecustomize.py /opt/vllm_patches/
+ENV PYTHONPATH="/opt/vllm_patches"
+ENV VLLM_ALLOW_RUNTIME_LORA_UPDATING=True

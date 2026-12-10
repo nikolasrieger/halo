@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "policy": "/mnt/halo/final/rounds/round_1/merged",
+  "distill_rows": 76,
+  "samples": 320,
+  "accuracy": 0.834375,
+  "mean_tokens": 597.68125,
+  "mean_tokens_correct": 519.3295880149813
+}

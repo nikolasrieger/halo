@@ -1,0 +1,33 @@
+{
+  "prompt_screen": {
+    "seed": 0,
+    "primary_budget": 512,
+    "prompts": [
+      "Reasoning: concise. Think only as much as the problem needs.",
+      "Solve the problem using the shortest calculation that suffices. End immediately after the boxed integer.",
+      "Use a compact equation or a few arithmetic steps. Skip restating the problem, alternate solutions, and redundant checks. Finish with the boxed integer."
+    ],
+    "selection": [
+      "maximize correct and finished within 512 tokens",
+      "maximize correct and finished within 3072 tokens",
+      "minimize mean generated tokens",
+      "prefer earlier prompt on exact tie"
+    ],
+    "holdout": "Apply the winner unchanged to both models on the 128-question confirmation set."
+  },
+  "transfer": {
+    "suite": "svamp-transfer",
+    "seed": 0,
+    "primary_budget": 512,
+    "matched_prompt": true
+  },
+  "round2_supervised_only": {
+    "reference_config": "competition/artifacts/concise-reasoning/prior/round2-train.yaml",
+    "overrides": {
+      "sdpg_beta_base": 0,
+      "reference_kl_coef": 0,
+      "output_dir": "/mnt/halo/gsm8k-round2-sft-control/train"
+    },
+    "scope": "Round 2 only; both branches start from the existing round-1 checkpoint and use identical saved round-2 rows. Removes both distillation and reference KL, so the contrast measures their combined effect."
+  }
+}

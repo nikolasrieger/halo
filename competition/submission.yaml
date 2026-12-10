@@ -28,13 +28,13 @@ track: "ft-inkling"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Concise, verified arithmetic reasoning with Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Two rounds of shortest-correct response selection and privileged-solution self-distillation train an attention LoRA with Halo. A frozen arithmetic, GSM8K and operational-transfer evaluation compares the base and trained models at matched token budgets."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "37fee13fca39a47b7ee4d3b357ec468f66b514ff"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python scripts/benchmarks/concise_reasoning/validate.py --model <model-or-merged-checkpoint> --items competition/artifacts/concise-reasoning/frozen/items.jsonl --metadata competition/artifacts/concise-reasoning/frozen/metadata.json --output <absolute-output-path>/seed0.jsonl --seed 0"       # ONE command that reproduces your result
+  config: "competition/artifacts/concise-reasoning/frozen/plan.json"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 27     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "share of 64 frozen completions with the exact boxed answer, EOS-terminated within 3072 tokens"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction correct"
+  baseline: 0.8542    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.974       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 0
+  conditions: "Inkling-2-Mini base vs round-2 merged model, 1 H200, temperature 0.6, top_p 1.0, batch 64, instruction Reasoning: concise, sampling seeds 0, 1 and 2, 64 completions per seed on the frozen set (32 arithmetic chains, 16 GSM8K, 16 operational). Values are means over the 3 seeds. 27 minutes is one seed with base and candidate including model load."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{label: "accuracy within 256 tokens", baseline: 0.1458, value: 0.5885}, {label: "accuracy within 512 tokens", baseline: 0.5, value: 0.8385}, {label: "accuracy within 1024 tokens", baseline: 0.6979, value: 0.9479}, {label: "accuracy within 2048 tokens", baseline: 0.8333, value: 0.9688}, {label: "mean tokens per reply", baseline: 935.64, value: 315.94}, {label: "unfinished share", baseline: 0.12, value: 0.0}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,13 +104,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/artifacts/concise-reasoning/prior/round2-train.yaml"            # path of the Halo config you trained with
+  command: "bash scripts/benchmarks/concise_reasoning/train.sh <absolute-empty-output-directory>"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "scripts/before_training/generate_arithmetic_chains.py"      # path of the code that generated it
+  generated_with: ["Halo local sampler on Modal: thinkingmachines/Inkling-2-Mini"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python scripts/benchmarks/concise_reasoning/validate.py --model <model-or-merged-checkpoint> --items competition/artifacts/concise-reasoning/frozen/items.jsonl --metadata competition/artifacts/concise-reasoning/frozen/metadata.json --output <absolute-output-path>/seed0.jsonl --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/artifacts/concise-reasoning/frozen/items.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +120,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal H200 functions run Halo sampling, training, adapter merging and paired evaluation; a persistent Modal volume stores the artifacts."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -155,11 +155,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/concise-reasoning"]
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-opus-5-5"}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+  - {name: "Codex", model: "GPT-6"}
+notes: "Three-seed frozen evaluation of the base and the round-2 model is complete with exit code 0 on every run. Public checkpoint, dataset, writeup and X post are not yet published. See competition/CONCISE_REASONING.md for the procedure."
+limitations: "The frozen set is 64 completions per seed, 3 seeds. General-capability regression checks, a supervised-only ablation and clean-clone retraining are untested. Training prompts and the frozen arithmetic chains share a generator. Token reduction does not establish proportional latency or compute savings."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

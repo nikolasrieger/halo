@@ -1,0 +1,36 @@
+{
+  "train": {
+    "rows": 120,
+    "sha256": "12fa36759a950cdf17c777fd1a4faa631a6eb822303f8f489aaf652c86c2df96"
+  },
+  "dev": {
+    "rows": 24,
+    "sha256": "18ae60779ce73a3852f4c314de8839facb9adb7e411d7ae484ceb326610ba9a2"
+  },
+  "test": {
+    "rows": 64,
+    "sha256": "c926133cdb8bf08399586494943a5d69ef3f39dc38e8e2d803c29a8e78caf3d9"
+  },
+  "primary": "Finished exact JSON extraction within 256 generated tokens",
+  "secondary": [
+    "exact match within full cap",
+    "false fill rate for absent fields",
+    "false omission rate for present fields",
+    "mean generated tokens",
+    "unfinished replies"
+  ],
+  "grader": {
+    "final_response_only": true,
+    "reject_duplicate_keys": true,
+    "require_exact_keys": true,
+    "require_strict_value_types": true
+  },
+  "arms": [
+    "base Inkling-2-Mini",
+    "one round supervised only",
+    "one round self-distillation"
+  ],
+  "training_control": "Same start checkpoint, selected responses, optimizer, and update count for both trained arms; train on selected candidates only; record selection coverage by missing-field stratum.",
+  "holdout": "Freeze test before generation. Different formatting family and disjoint identifiers from train/dev; artificial documents, not a real-world extraction benchmark.",
+  "launch_gate": "Run a base-only dev pilot to check strict JSON completion, absent-field calibration, and sampling coverage before training either arm."
+}

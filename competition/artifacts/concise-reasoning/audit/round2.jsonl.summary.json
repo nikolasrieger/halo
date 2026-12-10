@@ -1,0 +1,22 @@
+{
+  "generation_seconds": 453.33378142499987,
+  "generated_tokens": 19944,
+  "tokens_per_second": 43.994074161666155,
+  "completions": 64,
+  "accuracy_by_budget": {
+    "256": 0.59375,
+    "512": 0.828125,
+    "1024": 0.953125,
+    "2048": 0.984375,
+    "3072": 0.984375
+  },
+  "mean_tokens": 311.625,
+  "mean_tokens_correct": 314.26984126984127,
+  "unfinished_share": 0.0,
+  "model": "/mnt/halo/final/rounds2/round_1/merged",
+  "loop_num_passes": null,
+  "seed": 0,
+  "instruction": "Reasoning: concise. Think only as much as the problem needs.",
+  "temperature": 0.6,
+  "max_new_tokens": 3072
+}

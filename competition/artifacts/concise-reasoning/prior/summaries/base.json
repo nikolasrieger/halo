@@ -1,0 +1,20 @@
+{
+  "generation_seconds": 454.685162127,
+  "generated_tokens": 53635,
+  "tokens_per_second": 117.96074397743153,
+  "completions": 64,
+  "accuracy_by_budget": {
+    "256": 0.0,
+    "512": 0.140625,
+    "1024": 0.484375
+  },
+  "mean_tokens": 838.046875,
+  "mean_tokens_correct": 640.0967741935484,
+  "unfinished_share": 0.515625,
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "loop_num_passes": null,
+  "seed": 0,
+  "instruction": "Reasoning: concise. Think only as much as the problem needs.",
+  "temperature": 0.6,
+  "max_new_tokens": 1024
+}

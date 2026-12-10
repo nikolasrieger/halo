@@ -6,7 +6,6 @@ import argparse
 import json
 import logging
 import random
-import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -18,6 +17,7 @@ import yaml
 from halo.checkpoint.format import ADAPTER_CONFIG_FILE
 from halo.cli import REPO_ROOT, TRAINING_ROOT
 from halo.entrypoints.local_generation import read_jsonl, read_prompt_rows, write_jsonl
+from halo.inference.replies import split_reply as split_reply
 
 logger = logging.getLogger(__name__)
 
@@ -26,33 +26,14 @@ TRAIN_SCRIPT = REPO_ROOT / TRAINING_ROOT / "distillation" / "self_distill.py"
 MERGE_SCRIPT = REPO_ROOT / "scripts" / "after_training" / "merge_peft_adapters.py"
 # Written last in a round's directory: a round holding it is complete and a rerun skips it.
 ROUND_DONE_FILE = "round.json"
-# One message of a sampled Inkling reply: its thinking or its answer text, each opened by a model-turn header.
-_REPLY_MESSAGE = re.compile(r"<\|message_model\|><\|content_(thinking|text)\|>(.*?)<\|end_message\|>", re.DOTALL)
+# Written after a sampling run finishes, so a rerun of an interrupted round keeps its samples.
+SUMMARY_SUFFIX = ".summary.json"
+
 
 
 def _run(command: Sequence[str]) -> None:
     logger.info(f"Running: {' '.join(command)}")
     subprocess.run(command, check=True)
-
-
-def split_reply(text: str) -> tuple[str | None, str]:
-    """The reasoning and the answer text of a sampled reply: an Inkling reply is a thinking message and a text message
-    behind their turn headers, which the chat template renders from ``reasoning_content`` and ``content``, so each
-    goes into its own field and the re-render is the sampled token sequence. A reply with no turn header is all
-    answer text. Raises on text that holds a header but is not wholly such messages."""
-    if "<|message_model|>" not in text:
-        return None, text
-    reasoning: list[str] = []
-    answer: list[str] = []
-    position = 0
-    for message in _REPLY_MESSAGE.finditer(text):
-        if message.start() != position:
-            break
-        (reasoning if message.group(1) == "thinking" else answer).append(message.group(2))
-        position = message.end()
-    if position != len(text):
-        raise ValueError(f"Sampled reply is not a sequence of thinking and text messages: {text[position:][:80]!r}")
-    return ("".join(reasoning) if reasoning else None), "".join(answer)
 
 
 def reply_plain_text(text: str) -> str:
@@ -105,7 +86,8 @@ def build_distill_rows(samples: Sequence[dict], solutions: dict[str, str], keep_
                 {
                     "id": prompt_id,
                     "messages": [*sample["messages"], reply],
-                    "answer": sample["answer"],
+                    "answer": json.dumps(sample["answer"], sort_keys=True)
+                    if isinstance(sample["answer"], dict) else sample["answer"],
                     "solution": solutions[prompt_id],
                 }
             )
@@ -176,6 +158,7 @@ def _sample_command(args: argparse.Namespace, policy: str, prompts: Path, output
     ]
     for flag, value in (
         ("--pad_token", args.pad_token),
+        ("--verifier", getattr(args, "verifier", None)),
         ("--instruction", args.instruction),
         ("--system", args.system),
         ("--loop_num_passes", args.loop_num_passes),
@@ -218,7 +201,8 @@ def run_rounds(args: argparse.Namespace, run_command: Callable[[Sequence[str]], 
         prompt_rows = select_round_prompts(rows, args.prompts_per_round, args.seed, round_index)
         write_jsonl(prompts_path, [{key: row[key] for key in ("id", "prompt", "answer")} for row in prompt_rows])
         samples_path = round_dir / "samples.jsonl"
-        run_command(_sample_command(args, policy, prompts_path, samples_path, args.seed + round_index))
+        if not samples_path.with_name(samples_path.name + SUMMARY_SUFFIX).exists():
+            run_command(_sample_command(args, policy, prompts_path, samples_path, args.seed + round_index))
         samples = read_jsonl(samples_path)
         distill_rows = build_distill_rows(samples, solutions, args.keep_per_prompt)
         if not distill_rows:
@@ -236,7 +220,8 @@ def run_rounds(args: argparse.Namespace, run_command: Callable[[Sequence[str]], 
             loop_num_passes=args.loop_num_passes,
         )
         config_path.write_text(yaml.safe_dump(config, sort_keys=False))
-        run_command(_train_command(args.nproc, config_path))
+        if not any(train_dir.glob(f"checkpoint-*/{ADAPTER_CONFIG_FILE}")):
+            run_command(_train_command(args.nproc, config_path))
         adapter = require_round_adapter(train_dir)
         run_command([sys.executable, str(MERGE_SCRIPT), "--adapter_dir", str(adapter), "--output_dir", str(merged)])
         record = {
@@ -254,6 +239,7 @@ def run_rounds(args: argparse.Namespace, run_command: Callable[[Sequence[str]], 
 
 def add_onpolicy_rounds_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
     parser.add_argument("--base_model", required=True)
+    parser.add_argument("--verifier", choices=("boxed", "json"), default="boxed")
     parser.add_argument(
         "--train_config",
         type=Path,

@@ -13,6 +13,7 @@ import importlib
 import importlib.abc
 import importlib.util
 import logging
+import pathlib
 import sys
 
 # vLLM module → the patch module that fixes it. One hook serves every entry; a new patch is a new
@@ -24,6 +25,8 @@ _PATCHES = {
     "vllm.v1.worker.gpu.sample.thinking_budget": "vllm_thinking_budget_completion_patch",
     "vllm.envs": "vllm_image_identity_patch",
 }
+# An image ships the patches it carries: the Mini image (Dockerfile.vllm-mini) names its engine build alone.
+_PATCHES = {target: patch for target, patch in _PATCHES.items() if pathlib.Path(__file__).with_name(f"{patch}.py").is_file()}
 # The split top-p guard ships on the release tag alone (Dockerfile.vllm): the Inkling 2 build's pipeline keeps a
 # budget-forced token itself.
 _SPLIT_GUARD_PATCH = "vllm_topp_split_guard_patch"

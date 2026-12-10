@@ -1,0 +1,327 @@
+{
+  "method": "SequenceMatcher on casefolded alphanumeric prompt tokens including names and numbers; heuristic only, not a semantic duplicate test.",
+  "threshold": 0.8,
+  "at_or_above_threshold": 0,
+  "nearest": [
+    {
+      "id": "validation-clean-v1-20261204-0",
+      "nearest_train_id": "train-0-67",
+      "similarity": 0.602317
+    },
+    {
+      "id": "validation-clean-v1-20261204-1",
+      "nearest_train_id": "train-0-104",
+      "similarity": 0.645455
+    },
+    {
+      "id": "validation-clean-v1-20261204-2",
+      "nearest_train_id": "train-0-31",
+      "similarity": 0.688172
+    },
+    {
+      "id": "validation-clean-v1-20261204-3",
+      "nearest_train_id": "train-0-26",
+      "similarity": 0.614341
+    },
+    {
+      "id": "validation-clean-v1-20261204-4",
+      "nearest_train_id": "train-0-92",
+      "similarity": 0.682927
+    },
+    {
+      "id": "validation-clean-v1-20261204-5",
+      "nearest_train_id": "train-0-3",
+      "similarity": 0.613195
+    },
+    {
+      "id": "validation-clean-v1-20261204-6",
+      "nearest_train_id": "train-0-5",
+      "similarity": 0.606112
+    },
+    {
+      "id": "validation-clean-v1-20261204-7",
+      "nearest_train_id": "train-0-14",
+      "similarity": 0.597374
+    },
+    {
+      "id": "validation-clean-v1-20261204-8",
+      "nearest_train_id": "train-0-33",
+      "similarity": 0.666667
+    },
+    {
+      "id": "validation-clean-v1-20261204-9",
+      "nearest_train_id": "train-0-12",
+      "similarity": 0.659259
+    },
+    {
+      "id": "validation-clean-v1-20261204-10",
+      "nearest_train_id": "train-0-118",
+      "similarity": 0.700535
+    },
+    {
+      "id": "validation-clean-v1-20261204-11",
+      "nearest_train_id": "train-0-23",
+      "similarity": 0.672297
+    },
+    {
+      "id": "validation-clean-v1-20261204-12",
+      "nearest_train_id": "train-0-97",
+      "similarity": 0.616845
+    },
+    {
+      "id": "validation-clean-v1-20261204-13",
+      "nearest_train_id": "train-0-107",
+      "similarity": 0.62836
+    },
+    {
+      "id": "validation-clean-v1-20261204-14",
+      "nearest_train_id": "train-0-22",
+      "similarity": 0.621849
+    },
+    {
+      "id": "validation-clean-v1-20261204-15",
+      "nearest_train_id": "train-0-95",
+      "similarity": 0.659735
+    },
+    {
+      "id": "validation-clean-v1-20261204-16",
+      "nearest_train_id": "train-0-109",
+      "similarity": 0.522766
+    },
+    {
+      "id": "validation-clean-v1-20261204-17",
+      "nearest_train_id": "train-0-94",
+      "similarity": 0.611296
+    },
+    {
+      "id": "validation-clean-v1-20261204-18",
+      "nearest_train_id": "train-0-34",
+      "similarity": 0.587931
+    },
+    {
+      "id": "validation-clean-v1-20261204-19",
+      "nearest_train_id": "train-0-49",
+      "similarity": 0.618042
+    },
+    {
+      "id": "validation-clean-v1-20261204-20",
+      "nearest_train_id": "train-0-116",
+      "similarity": 0.584071
+    },
+    {
+      "id": "validation-clean-v1-20261204-21",
+      "nearest_train_id": "train-0-92",
+      "similarity": 0.622517
+    },
+    {
+      "id": "validation-clean-v1-20261204-22",
+      "nearest_train_id": "train-0-79",
+      "similarity": 0.654572
+    },
+    {
+      "id": "validation-clean-v1-20261204-23",
+      "nearest_train_id": "train-0-36",
+      "similarity": 0.65864
+    },
+    {
+      "id": "validation-clean-v1-20261204-24",
+      "nearest_train_id": "train-0-70",
+      "similarity": 0.622669
+    },
+    {
+      "id": "validation-clean-v1-20261204-25",
+      "nearest_train_id": "train-0-2",
+      "similarity": 0.561531
+    },
+    {
+      "id": "validation-clean-v1-20261204-26",
+      "nearest_train_id": "train-0-8",
+      "similarity": 0.652482
+    },
+    {
+      "id": "validation-clean-v1-20261204-27",
+      "nearest_train_id": "train-0-81",
+      "similarity": 0.635838
+    },
+    {
+      "id": "validation-clean-v1-20261204-28",
+      "nearest_train_id": "train-0-83",
+      "similarity": 0.670114
+    },
+    {
+      "id": "validation-clean-v1-20261204-29",
+      "nearest_train_id": "train-0-81",
+      "similarity": 0.576471
+    },
+    {
+      "id": "validation-clean-v1-20261204-30",
+      "nearest_train_id": "train-0-15",
+      "similarity": 0.600724
+    },
+    {
+      "id": "validation-clean-v1-20261204-31",
+      "nearest_train_id": "train-0-39",
+      "similarity": 0.636462
+    },
+    {
+      "id": "validation-clean-v1-20261204-32",
+      "nearest_train_id": "train-0-22",
+      "similarity": 0.673866
+    },
+    {
+      "id": "validation-clean-v1-20261204-33",
+      "nearest_train_id": "train-0-8",
+      "similarity": 0.647975
+    },
+    {
+      "id": "validation-clean-v1-20261204-34",
+      "nearest_train_id": "train-0-53",
+      "similarity": 0.664697
+    },
+    {
+      "id": "validation-clean-v1-20261204-35",
+      "nearest_train_id": "train-0-99",
+      "similarity": 0.640489
+    },
+    {
+      "id": "validation-clean-v1-20261204-36",
+      "nearest_train_id": "train-0-26",
+      "similarity": 0.675737
+    },
+    {
+      "id": "validation-clean-v1-20261204-37",
+      "nearest_train_id": "train-0-79",
+      "similarity": 0.599598
+    },
+    {
+      "id": "validation-clean-v1-20261204-38",
+      "nearest_train_id": "train-0-87",
+      "similarity": 0.627706
+    },
+    {
+      "id": "validation-clean-v1-20261204-39",
+      "nearest_train_id": "train-0-51",
+      "similarity": 0.710526
+    },
+    {
+      "id": "validation-clean-v1-20261204-40",
+      "nearest_train_id": "train-0-33",
+      "similarity": 0.656581
+    },
+    {
+      "id": "validation-clean-v1-20261204-41",
+      "nearest_train_id": "train-0-80",
+      "similarity": 0.643836
+    },
+    {
+      "id": "validation-clean-v1-20261204-42",
+      "nearest_train_id": "train-0-26",
+      "similarity": 0.649091
+    },
+    {
+      "id": "validation-clean-v1-20261204-43",
+      "nearest_train_id": "train-0-81",
+      "similarity": 0.718232
+    },
+    {
+      "id": "validation-clean-v1-20261204-44",
+      "nearest_train_id": "train-0-96",
+      "similarity": 0.586992
+    },
+    {
+      "id": "validation-clean-v1-20261204-45",
+      "nearest_train_id": "train-0-26",
+      "similarity": 0.614622
+    },
+    {
+      "id": "validation-clean-v1-20261204-46",
+      "nearest_train_id": "train-0-28",
+      "similarity": 0.60355
+    },
+    {
+      "id": "validation-clean-v1-20261204-47",
+      "nearest_train_id": "train-0-49",
+      "similarity": 0.589147
+    },
+    {
+      "id": "validation-clean-v1-20261204-48",
+      "nearest_train_id": "train-0-12",
+      "similarity": 0.661417
+    },
+    {
+      "id": "validation-clean-v1-20261204-49",
+      "nearest_train_id": "train-0-89",
+      "similarity": 0.658411
+    },
+    {
+      "id": "validation-clean-v1-20261204-50",
+      "nearest_train_id": "train-0-117",
+      "similarity": 0.549307
+    },
+    {
+      "id": "validation-clean-v1-20261204-51",
+      "nearest_train_id": "train-0-58",
+      "similarity": 0.606061
+    },
+    {
+      "id": "validation-clean-v1-20261204-52",
+      "nearest_train_id": "train-0-92",
+      "similarity": 0.632972
+    },
+    {
+      "id": "validation-clean-v1-20261204-53",
+      "nearest_train_id": "train-0-53",
+      "similarity": 0.636842
+    },
+    {
+      "id": "validation-clean-v1-20261204-54",
+      "nearest_train_id": "train-0-54",
+      "similarity": 0.643929
+    },
+    {
+      "id": "validation-clean-v1-20261204-55",
+      "nearest_train_id": "train-0-23",
+      "similarity": 0.604527
+    },
+    {
+      "id": "validation-clean-v1-20261204-56",
+      "nearest_train_id": "train-0-96",
+      "similarity": 0.557789
+    },
+    {
+      "id": "validation-clean-v1-20261204-57",
+      "nearest_train_id": "train-0-111",
+      "similarity": 0.628986
+    },
+    {
+      "id": "validation-clean-v1-20261204-58",
+      "nearest_train_id": "train-0-79",
+      "similarity": 0.595073
+    },
+    {
+      "id": "validation-clean-v1-20261204-59",
+      "nearest_train_id": "train-0-111",
+      "similarity": 0.581222
+    },
+    {
+      "id": "validation-clean-v1-20261204-60",
+      "nearest_train_id": "train-0-98",
+      "similarity": 0.549699
+    },
+    {
+      "id": "validation-clean-v1-20261204-61",
+      "nearest_train_id": "train-0-61",
+      "similarity": 0.652961
+    },
+    {
+      "id": "validation-clean-v1-20261204-62",
+      "nearest_train_id": "train-0-103",
+      "similarity": 0.676596
+    },
+    {
+      "id": "validation-clean-v1-20261204-63",
+      "nearest_train_id": "train-0-85",
+      "similarity": 0.575678
+    }
+  ]
+}

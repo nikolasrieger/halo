@@ -15,7 +15,7 @@ import types
 import pytest
 
 from halo.configs.grpo_environmental import AsyncRolloutConfig
-from halo.models.moe.family_specs import INKLING2
+from halo.models.moe.family_specs import INKLING2, INKLING2_LOOP
 from halo.trainers.grpo.rollout.engine_preflight import ServerRequirements, verify_server_flags
 from halo.weight_sync.clients.base import EngineImage
 from halo.weight_sync.clients.vllm import _IDENTITY_KEY, VLLMWeightSyncClient
@@ -299,9 +299,26 @@ def test_each_script_tells_the_preflight_the_model_s_types(script):
 
 def test_only_a_family_no_push_reaches_is_served_from_another_tag():
     """Group formation takes the release build alone, which holds while every family on another tag pushes no base."""
-    assert set(VLLMWeightSyncClient.FAMILY_IMAGES) == set(INKLING2.model_types)
-    assert set(VLLMWeightSyncClient.FAMILY_IMAGES.values()) == {INKLING2_TAG}
+    assert set(VLLMWeightSyncClient.FAMILY_IMAGES) == set(INKLING2.model_types) | set(INKLING2_LOOP.model_types)
+    assert {image.tag for image in VLLMWeightSyncClient.FAMILY_IMAGES.values()} == {
+        INKLING2_TAG.tag,
+        VLLMWeightSyncClient.MINI_IMAGE.tag,
+    }
     assert INKLING2.weight_sync_refusal is not None
+    assert INKLING2_LOOP.weight_sync_refusal is not None
+
+
+
+def test_mini_is_served_as_an_adapter_from_its_own_image_alone():
+    """Mini's family spec admits vLLM adapter sync, and only the Mini image, which names its build, serves it."""
+    mini = VLLMWeightSyncClient.MINI_IMAGE
+    dockerfile = (REPO_ROOT / "Dockerfile.vllm-mini").read_text(encoding="utf-8")
+    for model_type in INKLING2_LOOP.model_types:
+        assert VLLMWeightSyncClient.image_for([model_type]) == mini
+    assert INKLING2_LOOP.adapter_sync_backends == ("vllm",)
+    assert mini.tag in MAKEFILE and "Dockerfile.vllm-mini" in MAKEFILE
+    assert "vllm_image_identity_patch.py" in dockerfile and "VLLM_ALLOW_RUNTIME_LORA_UPDATING=True" in dockerfile
+    assert mini != VLLMWeightSyncClient.INKLING2_IMAGE
 
 
 if __name__ == "__main__":

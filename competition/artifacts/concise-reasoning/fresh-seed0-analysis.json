@@ -1,0 +1,204 @@
+{
+  "baseline": {
+    "count": 64,
+    "mean_tokens": 908.390625,
+    "unfinished": 39,
+    "finished_incorrect": 0,
+    "unfinished_with_correct_box": 6,
+    "accuracy_by_budget": {
+      "256": {
+        "correct": 0,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.05662405979280534
+        ]
+      },
+      "512": {
+        "correct": 4,
+        "value": 0.0625,
+        "wilson95": [
+          0.024571201396618017,
+          0.14997485092208662
+        ]
+      },
+      "1024": {
+        "correct": 25,
+        "value": 0.390625,
+        "wilson95": [
+          0.2805556918824008,
+          0.5130808211972754
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "count": 64,
+    "mean_tokens": 551.1875,
+    "unfinished": 13,
+    "finished_incorrect": 1,
+    "unfinished_with_correct_box": 0,
+    "accuracy_by_budget": {
+      "256": {
+        "correct": 6,
+        "value": 0.09375,
+        "wilson95": [
+          0.04367825258519838,
+          0.18982879599645597
+        ]
+      },
+      "512": {
+        "correct": 39,
+        "value": 0.609375,
+        "wilson95": [
+          0.4869191788027247,
+          0.7194443081175993
+        ]
+      },
+      "1024": {
+        "correct": 50,
+        "value": 0.78125,
+        "wilson95": [
+          0.6656721604337418,
+          0.8649768059328052
+        ]
+      }
+    }
+  },
+  "paired_outcomes": {
+    "256": {
+      "both_correct": 0,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 6,
+      "both_fail": 58
+    },
+    "512": {
+      "both_correct": 4,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 35,
+      "both_fail": 25
+    },
+    "1024": {
+      "both_correct": 24,
+      "baseline_only_correct": 1,
+      "candidate_only_correct": 26,
+      "both_fail": 13
+    }
+  },
+  "generation_caps": {
+    "baseline": [
+      1024
+    ],
+    "candidate": [
+      1024
+    ]
+  },
+  "token_difference": {
+    "definition": "candidate minus baseline, all replies including unfinished replies",
+    "mean": -357.203125,
+    "bootstrap95": [
+      -420.75,
+      -293.0625
+    ],
+    "draws": 5000,
+    "seed": 0,
+    "resampling_unit": "item ID, retaining all generation seeds",
+    "unique_items": 64
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "baseline": {
+        "count": 64,
+        "mean_tokens": 908.390625,
+        "unfinished": 39,
+        "finished_incorrect": 0,
+        "unfinished_with_correct_box": 6,
+        "accuracy_by_budget": {
+          "256": {
+            "correct": 0,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05662405979280534
+            ]
+          },
+          "512": {
+            "correct": 4,
+            "value": 0.0625,
+            "wilson95": [
+              0.024571201396618017,
+              0.14997485092208662
+            ]
+          },
+          "1024": {
+            "correct": 25,
+            "value": 0.390625,
+            "wilson95": [
+              0.2805556918824008,
+              0.5130808211972754
+            ]
+          }
+        }
+      },
+      "candidate": {
+        "count": 64,
+        "mean_tokens": 551.1875,
+        "unfinished": 13,
+        "finished_incorrect": 1,
+        "unfinished_with_correct_box": 0,
+        "accuracy_by_budget": {
+          "256": {
+            "correct": 6,
+            "value": 0.09375,
+            "wilson95": [
+              0.04367825258519838,
+              0.18982879599645597
+            ]
+          },
+          "512": {
+            "correct": 39,
+            "value": 0.609375,
+            "wilson95": [
+              0.4869191788027247,
+              0.7194443081175993
+            ]
+          },
+          "1024": {
+            "correct": 50,
+            "value": 0.78125,
+            "wilson95": [
+              0.6656721604337418,
+              0.8649768059328052
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Accuracy counts only correct, EOS-terminated replies within each budget.",
+    "Token counts include capped replies; finite-cap measurements do not establish unconstrained accuracy or accuracy equivalence between models.",
+    "Wilson intervals describe binomial sampling uncertainty; pooled repeated seeds are correlated.",
+    "Bootstrap intervals are conditional on these items and trained checkpoints, not training-run variation.",
+    "Token savings do not establish wall-clock, energy or serving-cost savings."
+  ],
+  "sources": {
+    "baseline": [
+      "competition/artifacts/concise-reasoning/prior/base-fresh-seed0.jsonl"
+    ],
+    "candidate": [
+      "competition/artifacts/concise-reasoning/prior/round2-fresh-seed0.jsonl"
+    ],
+    "baseline_summaries": [],
+    "candidate_summaries": []
+  },
+  "overlap": {
+    "train_rows": 120,
+    "eval_rows": 64,
+    "matches": [],
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "limitations": "Checks text identity and conservative normalization only, not semantic near-duplicates. Instructions remain part of the prompt; use original generator rows for the overlap check."
+  }
+}

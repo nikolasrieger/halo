@@ -252,8 +252,9 @@ one server and has no such field. Both engines take the join's `rank_offset` and
 `rollout_adapter_sync: true` serves a LoRA policy as an adapter beside the frozen base instead of pushing it folded
 into the weights. SGLang takes each version in the request body or from `rollout_adapter_dir`, a directory the trainer
 and every server mount at the same path. vLLM loads it only from `rollout_adapter_dir` and serves an adapter only for
-Inkling 2, the one family validated on it (`adapter_sync_backends` on the family spec). Inkling-2-Mini (`inkling2_loop`)
-lists no backend, so no engine serves it.
+Inkling 2 and Inkling-2-Mini, the families validated on it (`adapter_sync_backends` on the family spec). Mini's attention
+adapters load only on `halo:vllm-mini-0.35.0rc1.dev499` (`make build-vllm-mini`, `Dockerfile.vllm-mini`), a newer vLLM build
+with Halo's attention-name mapping; an adapter changed the served log-probs there and an unload restored the base.
 
 - **First sync.** The base goes out as above, adapters left out (`fold_adapters=False`), then the adapter loads. A
   restarted trainer first retires the `halo-adapter-*` versions its predecessor left on the engines and removes every
@@ -286,7 +287,7 @@ lists no backend, so no engine serves it.
   its spec lists in `adapter_sync_backends`: Inkling 2 (frozen NVFP4/MXFP8 experts; attention LoRA, with or without expert LoRA) on vLLM.
   Every server must serve the trainer's launch base from the start, by the match under **Restart**; the preflight
   skips its quantization and MoE-runner checks, and the trainer forms no weight-sync group. A server that serves
-  another base fails the sync. Inkling-2-Mini lists no backend and is refused on every one.
+  another base fails the sync. Inkling-2-Mini is admitted on vLLM's Mini image alone.
 - **Retirement.** After each load the ranks join the versions their episodes still hold, and rank 0 unloads the
   others. An episode cancelled at its deadline can outlive its lease; SGLang's unload then waits for its request.
   On SGLang an unload frees the adapter's slot and its host copy, and GPU memory stays flat, since the adapter pool is

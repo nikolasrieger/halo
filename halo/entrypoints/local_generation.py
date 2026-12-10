@@ -17,6 +17,7 @@ from halo.checkpoint.format import ADAPTER_CONFIG_FILE
 from halo.checkpoint.tools.bf16_conversion import load_model
 from halo.data.turn_markers import resolve_eos_token_ids
 from halo.inference.local_sampling import SampledCompletion, sample_chat_completions
+from halo.inference.replies import matches_json_reply
 from halo.model_loading.model_preparation import apply_family_patches
 from halo.model_loading.tokenizer_setup import load_processing_class, resolve_tokenizer
 from halo.models.introspection.config_access import apply_config_overrides
@@ -137,10 +138,13 @@ def load_sampling_model(model_path: str, loop_num_passes: int | None, pad_token:
     return model, tokenizer
 
 
-def _graded_row(row: dict, conversation: list[dict], completion: SampledCompletion) -> dict:
+def _graded_row(row: dict, conversation: list[dict], completion: SampledCompletion, verifier: str = "boxed") -> dict:
     graded = {**row, "messages": conversation, **asdict(completion)}
     if "answer" in row:
-        graded["correct"] = accuracy_reward([completion.text], [row["answer"]])[0] == 1.0
+        if verifier == "json":
+            graded["correct"] = matches_json_reply(completion.text, row["answer"])
+        else:
+            graded["correct"] = accuracy_reward([completion.text], [row["answer"]])[0] == 1.0
     return graded
 
 
@@ -148,6 +152,9 @@ def run_local_sampling(args: argparse.Namespace) -> dict:
     """Sample ``args.num_samples`` completions per prompt row, write them with their grades, and return the summary
     (also written to ``<output>.summary.json``): generation throughput always, accuracy when the rows carry answers."""
     rows = read_prompt_rows(args.prompts)
+    verifier = getattr(args, "verifier", "boxed")
+    if verifier == "json" and any(not isinstance(row.get("answer"), dict) for row in rows):
+        raise ValueError("The JSON verifier requires an answer object in every prompt row")
     model, tokenizer = load_sampling_model(args.model, args.loop_num_passes, args.pad_token)
     stop_ids = resolve_eos_token_ids(tokenizer, model.config, getattr(model, "generation_config", None))
     logger.info(f"Stop tokens: {[(i, tokenizer.decode([i])) for i in sorted(stop_ids)]}")
@@ -168,7 +175,7 @@ def run_local_sampling(args: argparse.Namespace) -> dict:
     )
     seconds = time.perf_counter() - started
     graded = [
-        _graded_row(row, conversation, completion)
+        _graded_row(row, conversation, completion, verifier)
         for row, conversation, completions in zip(rows, conversations, sampled, strict=True)
         for completion in completions
     ]
@@ -180,6 +187,7 @@ def run_local_sampling(args: argparse.Namespace) -> dict:
         summary.update(summarize_graded(graded, args.budgets or [args.max_new_tokens]))
     summary.update(
         model=args.model,
+        verifier=verifier,
         loop_num_passes=args.loop_num_passes,
         seed=args.seed,
         instruction=args.instruction,
@@ -193,6 +201,7 @@ def run_local_sampling(args: argparse.Namespace) -> dict:
 
 def add_local_sampling_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
     parser.add_argument("--model", required=True, help="a model id or directory, or a PEFT adapter directory")
+    parser.add_argument("--verifier", choices=("boxed", "json"), default="boxed")
     parser.add_argument("--prompts", type=Path, required=True, help="JSONL with id, prompt and optionally answer")
     parser.add_argument("--output", type=Path, required=True, help="JSONL of completions; the summary goes beside it")
     parser.add_argument("--num_samples", type=int, default=1)

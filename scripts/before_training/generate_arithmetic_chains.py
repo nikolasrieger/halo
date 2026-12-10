@@ -64,7 +64,7 @@ ANSWER_INSTRUCTION = "Put the final answer, a single integer, in \\boxed{}."
 def _add(rng: random.Random, q: int, who: str, other: str, item: str) -> tuple[str, int]:
     b = rng.randint(3, 120)
     text = rng.choice(
-        (f"{who} then gets {b} more {item}.", f"A delivery adds {b} {item}.", f"{other} gives {who} {b} {item}.")
+        (f"{who} then gets {b} more {item}.", f"A delivery adds {b} {item}.", f"{who} receives {b} more {item}.")
     )
     return text, q + b
 
@@ -73,7 +73,7 @@ def _subtract(rng: random.Random, q: int, who: str, other: str, item: str) -> tu
     if q < 4:
         return None
     b = rng.randint(1, q - 1)
-    text = rng.choice((f"{who} gives {b} {item} to {other}.", f"{b} {item} are lost.", f"{who} uses up {b} {item}."))
+    text = rng.choice((f"{who} gives away {b} {item}.", f"{b} {item} are lost.", f"{who} uses up {b} {item}."))
     return text, q - b
 
 
@@ -84,7 +84,7 @@ def _multiply(rng: random.Random, q: int, who: str, other: str, item: str) -> tu
     text = rng.choice(
         (
             f"{who} buys {k - 1} times as many {item} as {who} has right now and adds them.",
-            f"The number of {item} grows to {k} times what it was.",
+            f"The number of {item} {who} has grows to {k} times what it was.",
         )
     )
     return text, q * k
@@ -117,7 +117,7 @@ def _compare(rng: random.Random, q: int, who: str, other: str, item: str) -> tup
         return None
     k = rng.randint(2, 3)
     b = rng.randint(1, 30)
-    text = f"{other} has {b} more than {k} times as many {item} as {who}, and gives all of them to {who}."
+    text = f"A delivery gives {who} {b} more than {k} times as many {item} as {who} has at that moment."
     return text, q + k * q + b
 
 

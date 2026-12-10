@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "split": "validation-clean-v1",
+  "seed": 20261204,
+  "items": 64,
+  "sha256": "b10e8a3d134acc05807a8bc5332d0e33c5308540d1746b4c556f38b9e502db21",
+  "generator_sha256": "e4ed0ea65c2cec38095e60f9620568e8efd2de7a22805519108745fa1c89754e",
+  "checks": "Independent rendered-sentence arithmetic parser; exact and normalized prompt check against 120 source rows.",
+  "limitations": [
+    "Same template families as training, so template-level near-duplicates remain.",
+    "No semantic near-duplicate screening or human independent review.",
+    "Not yet evaluated by either model."
+  ]
+}

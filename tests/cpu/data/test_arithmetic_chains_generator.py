@@ -27,14 +27,12 @@ def _replay(text: str) -> int:
     sentences = re.split(r"(?<=[.?])\s+", text.split("\n\n")[0])
     q = int(re.search(r"has (\d+)", sentences[0]).group(1))
     for s in sentences[1:]:
-        if m := re.search(r"has (\d+) more than (\d+) times as many", s):
+        if m := re.search(r"delivery gives \w+ (\d+) more than (\d+) times as many", s):
             q += int(m.group(2)) * q + int(m.group(1))
-        elif m := re.match(r"\w+ gives (\d+) .* to \w+\.$", s):
+        elif m := re.match(r"\w+ gives away (\d+) ", s):
             q -= int(m.group(1))
-        elif m := re.match(r"\w+ gives \w+ (\d+) ", s):
-            q += int(m.group(1))
-        elif m := re.search(r"then gets (\d+) more|A delivery adds (\d+)", s):
-            q += int(m.group(1) or m.group(2))
+        elif m := re.search(r"then gets (\d+) more|A delivery adds (\d+)|receives (\d+) more", s):
+            q += int(next(group for group in m.groups() if group is not None))
         elif m := re.search(r"^(\d+) .* are lost|uses up (\d+)", s):
             q -= int(m.group(1) or m.group(2))
         elif m := re.search(r"buys (\d+) times as many", s):
@@ -57,6 +55,12 @@ def test_answers_match_a_replay_of_the_text(subtests):
         with subtests.test(id=row["id"]):
             assert int(row["answer"]) == _replay(row["prompt"])
             assert int(row["answer"]) >= 0
+
+
+def test_generated_questions_do_not_reuse_an_untracked_person():
+    for row in chains.build_rows("eval", 7, 300, 4, 10):
+        assert not re.search(r"\w+ has \d+ more than \d+ times as many", row["prompt"])
+        assert not re.search(r"\b[A-Z]\w+ gives [A-Z]\w+ \d+|\b[A-Z]\w+ gives \d+ .* to [A-Z]\w+", row["prompt"])
 
 
 if __name__ == "__main__":

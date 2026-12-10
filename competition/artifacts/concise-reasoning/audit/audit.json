@@ -1,0 +1,2943 @@
+{
+  "training": {
+    "train.jsonl": {
+      "total": 120,
+      "contradictions": 59,
+      "items": [
+        {
+          "id": "train-0-0",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 3 more than 3 times as many trading cards as Lena, and gives all of them to Lena",
+              "required": 96,
+              "possible_other_min": 126,
+              "possible_other_max": null
+            }
+          ],
+          "computed_answer": "155"
+        },
+        {
+          "id": "train-0-1",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "240"
+        },
+        {
+          "id": "train-0-2",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Jonas gives Ada 73 marbles",
+              "required": 73,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "567"
+        },
+        {
+          "id": "train-0-3",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 1 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 460,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Elif has 2 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 1841,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "958"
+        },
+        {
+          "id": "train-0-4",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ada has 8 more than 2 times as many stamps as Jonas, and gives all of them to Jonas",
+              "required": 46,
+              "possible_other_min": 273,
+              "possible_other_max": 273
+            },
+            {
+              "sentence": "Ada gives Jonas 114 stamps",
+              "required": 114,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "127"
+        },
+        {
+          "id": "train-0-5",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 24 more than 3 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 1773,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Sven has 29 more than 3 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 563,
+              "possible_other_min": 1110,
+              "possible_other_max": 1377
+            }
+          ],
+          "computed_answer": "2964"
+        },
+        {
+          "id": "train-0-6",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 15 more than 3 times as many bags of rice as Wen, and gives all of them to Wen",
+              "required": 543,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Sven has 4 more than 2 times as many bags of rice as Wen, and gives all of them to Wen",
+              "required": 1442,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "15897"
+        },
+        {
+          "id": "train-0-7",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen has 28 more than 3 times as many trading cards as Kofi, and gives all of them to Kofi",
+              "required": 214,
+              "possible_other_min": 35,
+              "possible_other_max": 35
+            }
+          ],
+          "computed_answer": "16560"
+        },
+        {
+          "id": "train-0-8",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "359"
+        },
+        {
+          "id": "train-0-9",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 13 more than 3 times as many tiles as Farah, and gives all of them to Farah",
+              "required": 2359,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1000"
+        },
+        {
+          "id": "train-0-10",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3"
+        },
+        {
+          "id": "train-0-11",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Quentin gives Goran 12 trading cards",
+              "required": 12,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Quentin has 11 more than 2 times as many trading cards as Goran, and gives all of them to Goran",
+              "required": 353,
+              "possible_other_min": 0,
+              "possible_other_max": -12
+            }
+          ],
+          "computed_answer": "53"
+        },
+        {
+          "id": "train-0-12",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "799"
+        },
+        {
+          "id": "train-0-13",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "785"
+        },
+        {
+          "id": "train-0-14",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "6995"
+        },
+        {
+          "id": "train-0-15",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "44"
+        },
+        {
+          "id": "train-0-16",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Zoltan has 11 more than 2 times as many trading cards as Hana, and gives all of them to Hana",
+              "required": 13,
+              "possible_other_min": 536,
+              "possible_other_max": null
+            },
+            {
+              "sentence": "Zoltan has 3 more than 2 times as many trading cards as Hana, and gives all of them to Hana",
+              "required": 9,
+              "possible_other_min": 4,
+              "possible_other_max": 4
+            },
+            {
+              "sentence": "Zoltan has 23 more than 3 times as many trading cards as Hana, and gives all of them to Hana",
+              "required": 59,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "213"
+        },
+        {
+          "id": "train-0-17",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1625"
+        },
+        {
+          "id": "train-0-18",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines has 6 more than 2 times as many batteries as Goran, and gives all of them to Goran",
+              "required": 2102,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ines gives Goran 106 batteries",
+              "required": 106,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1262"
+        },
+        {
+          "id": "train-0-19",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Hana has 6 more than 2 times as many apples as Priya, and gives all of them to Priya",
+              "required": 1020,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Hana has 20 more than 3 times as many apples as Priya, and gives all of them to Priya",
+              "required": 29,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "32"
+        },
+        {
+          "id": "train-0-20",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "20"
+        },
+        {
+          "id": "train-0-21",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "23"
+        },
+        {
+          "id": "train-0-22",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "76"
+        },
+        {
+          "id": "train-0-23",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines gives Dmitri 113 notebooks",
+              "required": 113,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "217"
+        },
+        {
+          "id": "train-0-24",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "34"
+        },
+        {
+          "id": "train-0-25",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "21"
+        },
+        {
+          "id": "train-0-26",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "290"
+        },
+        {
+          "id": "train-0-27",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "66"
+        },
+        {
+          "id": "train-0-28",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 2 more than 2 times as many batteries as Viktor, and gives all of them to Viktor",
+              "required": 1282,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "5727"
+        },
+        {
+          "id": "train-0-29",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Rosa has 30 more than 3 times as many bolts as Ada, and gives all of them to Ada",
+              "required": 1026,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Rosa has 30 more than 3 times as many bolts as Ada, and gives all of them to Ada",
+              "required": 321,
+              "possible_other_min": 0,
+              "possible_other_max": 194
+            },
+            {
+              "sentence": "Rosa has 12 more than 3 times as many bolts as Ada, and gives all of them to Ada",
+              "required": 3774,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "37710"
+        },
+        {
+          "id": "train-0-30",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-31",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-32",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Yara has 14 more than 2 times as many seedlings as Jonas, and gives all of them to Jonas",
+              "required": 956,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1427"
+        },
+        {
+          "id": "train-0-33",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen gives Nadia 86 bolts",
+              "required": 86,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1066"
+        },
+        {
+          "id": "train-0-34",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "207"
+        },
+        {
+          "id": "train-0-35",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen has 11 more than 3 times as many spools of thread as Goran, and gives all of them to Goran",
+              "required": 698,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "927"
+        },
+        {
+          "id": "train-0-36",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran has 30 more than 3 times as many jars of honey as Sven, and gives all of them to Sven",
+              "required": 279,
+              "possible_other_min": 0,
+              "possible_other_max": 83
+            }
+          ],
+          "computed_answer": "362"
+        },
+        {
+          "id": "train-0-37",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Zoltan has 26 more than 3 times as many apples as Uma, and gives all of them to Uma",
+              "required": 611,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "986"
+        },
+        {
+          "id": "train-0-38",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Viktor has 20 more than 2 times as many bolts as Lena, and gives all of them to Lena",
+              "required": 290,
+              "possible_other_min": 170,
+              "possible_other_max": 170
+            },
+            {
+              "sentence": "Viktor has 17 more than 2 times as many bolts as Lena, and gives all of them to Lena",
+              "required": 867,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Viktor has 18 more than 2 times as many bolts as Lena, and gives all of them to Lena",
+              "required": 2300,
+              "possible_other_min": 151,
+              "possible_other_max": 151
+            }
+          ],
+          "computed_answer": "3441"
+        },
+        {
+          "id": "train-0-39",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "282"
+        },
+        {
+          "id": "train-0-40",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "8"
+        },
+        {
+          "id": "train-0-41",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Dmitri has 10 more than 2 times as many seedlings as Priya, and gives all of them to Priya",
+              "required": 220,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Dmitri has 24 more than 3 times as many seedlings as Priya, and gives all of them to Priya",
+              "required": 999,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "6620"
+        },
+        {
+          "id": "train-0-42",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "63"
+        },
+        {
+          "id": "train-0-43",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 21 more than 2 times as many candles as Quentin, and gives all of them to Quentin",
+              "required": 2661,
+              "possible_other_min": 0,
+              "possible_other_max": 264
+            }
+          ],
+          "computed_answer": "3115"
+        },
+        {
+          "id": "train-0-44",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Priya has 24 more than 3 times as many seedlings as Ada, and gives all of them to Ada",
+              "required": 1536,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "2448"
+        },
+        {
+          "id": "train-0-45",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ada has 21 more than 2 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 207,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ada has 29 more than 3 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 929,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3570"
+        },
+        {
+          "id": "train-0-46",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "148"
+        },
+        {
+          "id": "train-0-47",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 11 more than 2 times as many batteries as Yara, and gives all of them to Yara",
+              "required": 171,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "753"
+        },
+        {
+          "id": "train-0-48",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen has 25 more than 2 times as many postcards as Chiara, and gives all of them to Chiara",
+              "required": 213,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Wen gives Chiara 45 postcards",
+              "required": 45,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Wen gives Chiara 84 postcards",
+              "required": 84,
+              "possible_other_max": -45
+            }
+          ],
+          "computed_answer": "3570"
+        },
+        {
+          "id": "train-0-49",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Uma gives Wen 57 seedlings",
+              "required": 57,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "61"
+        },
+        {
+          "id": "train-0-50",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 12 more than 2 times as many marbles as Viktor, and gives all of them to Viktor",
+              "required": 470,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "807"
+        },
+        {
+          "id": "train-0-51",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "4"
+        },
+        {
+          "id": "train-0-52",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3276"
+        },
+        {
+          "id": "train-0-53",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1884"
+        },
+        {
+          "id": "train-0-54",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Yara has 29 more than 2 times as many spools of thread as Priya, and gives all of them to Priya",
+              "required": 185,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "263"
+        },
+        {
+          "id": "train-0-55",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Quentin has 9 more than 3 times as many postcards as Uma, and gives all of them to Uma",
+              "required": 228,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "301"
+        },
+        {
+          "id": "train-0-56",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "355"
+        },
+        {
+          "id": "train-0-57",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "22"
+        },
+        {
+          "id": "train-0-58",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "16"
+        },
+        {
+          "id": "train-0-59",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 6 more than 3 times as many trading cards as Dmitri, and gives all of them to Dmitri",
+              "required": 180,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "2856"
+        },
+        {
+          "id": "train-0-60",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 28 more than 2 times as many postcards as Dmitri, and gives all of them to Dmitri",
+              "required": 456,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "285"
+        },
+        {
+          "id": "train-0-61",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 13 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 681,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Mateo has 8 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 2038,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3053"
+        },
+        {
+          "id": "train-0-62",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "21"
+        },
+        {
+          "id": "train-0-63",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Chiara has 12 more than 2 times as many seedlings as Mateo, and gives all of them to Mateo",
+              "required": 756,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Chiara has 29 more than 2 times as many seedlings as Mateo, and gives all of them to Mateo",
+              "required": 123,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "170"
+        },
+        {
+          "id": "train-0-64",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Priya has 28 more than 2 times as many spools of thread as Rosa, and gives all of them to Rosa",
+              "required": 2196,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1968"
+        },
+        {
+          "id": "train-0-65",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 5 more than 2 times as many bolts as Kofi, and gives all of them to Kofi",
+              "required": 1459,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Bruno has 5 more than 2 times as many bolts as Kofi, and gives all of them to Kofi",
+              "required": 2991,
+              "possible_other_min": 693,
+              "possible_other_max": 693
+            }
+          ],
+          "computed_answer": "4842"
+        },
+        {
+          "id": "train-0-66",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "2395"
+        },
+        {
+          "id": "train-0-67",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "399"
+        },
+        {
+          "id": "train-0-68",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "31"
+        },
+        {
+          "id": "train-0-69",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "13"
+        },
+        {
+          "id": "train-0-70",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "35"
+        },
+        {
+          "id": "train-0-71",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-72",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 27 more than 3 times as many books as Zoltan, and gives all of them to Zoltan",
+              "required": 462,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "5440"
+        },
+        {
+          "id": "train-0-73",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "9758"
+        },
+        {
+          "id": "train-0-74",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Jonas has 24 more than 2 times as many spools of thread as Omar, and gives all of them to Omar",
+              "required": 132,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-75",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "124"
+        },
+        {
+          "id": "train-0-76",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Lena has 24 more than 2 times as many apples as Tariq, and gives all of them to Tariq",
+              "required": 66,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Lena has 14 more than 3 times as many apples as Tariq, and gives all of them to Tariq",
+              "required": 275,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Lena has 21 more than 2 times as many apples as Tariq, and gives all of them to Tariq",
+              "required": 513,
+              "possible_other_min": 0,
+              "possible_other_max": 366
+            }
+          ],
+          "computed_answer": "1012"
+        },
+        {
+          "id": "train-0-77",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen has 18 more than 2 times as many stamps as Priya, and gives all of them to Priya",
+              "required": 80,
+              "possible_other_min": 127,
+              "possible_other_max": 158
+            }
+          ],
+          "computed_answer": "79"
+        },
+        {
+          "id": "train-0-78",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Hana has 12 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 70,
+              "possible_other_min": 217,
+              "possible_other_max": 217
+            },
+            {
+              "sentence": "Hana has 2 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 200,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Hana has 13 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 663,
+              "possible_other_min": 22,
+              "possible_other_max": 22
+            }
+          ],
+          "computed_answer": "1036"
+        },
+        {
+          "id": "train-0-79",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "40"
+        },
+        {
+          "id": "train-0-80",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "49"
+        },
+        {
+          "id": "train-0-81",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "24390"
+        },
+        {
+          "id": "train-0-82",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "114"
+        },
+        {
+          "id": "train-0-83",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Tariq has 23 more than 3 times as many spools of thread as Wen, and gives all of them to Wen",
+              "required": 2684,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Tariq gives Wen 49 spools of thread",
+              "required": 49,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1060"
+        },
+        {
+          "id": "train-0-84",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-85",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 8 more than 3 times as many books as Jonas, and gives all of them to Jonas",
+              "required": 1406,
+              "possible_other_min": 199,
+              "possible_other_max": 332
+            },
+            {
+              "sentence": "Elif gives Jonas 14 books",
+              "required": 14,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "950"
+        },
+        {
+          "id": "train-0-86",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "56"
+        },
+        {
+          "id": "train-0-87",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1218"
+        },
+        {
+          "id": "train-0-88",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Rosa has 26 more than 3 times as many books as Priya, and gives all of them to Priya",
+              "required": 335,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Rosa gives Priya 56 books",
+              "required": 56,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1414"
+        },
+        {
+          "id": "train-0-89",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 4 more than 3 times as many stamps as Tariq, and gives all of them to Tariq",
+              "required": 1204,
+              "possible_other_min": 0,
+              "possible_other_max": 40
+            }
+          ],
+          "computed_answer": "1604"
+        },
+        {
+          "id": "train-0-90",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Chiara has 14 more than 2 times as many bolts as Zoltan, and gives all of them to Zoltan",
+              "required": 108,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "208"
+        },
+        {
+          "id": "train-0-91",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Lena has 26 more than 3 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 35,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Lena has 10 more than 2 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 48,
+              "possible_other_min": 0,
+              "possible_other_max": 19
+            }
+          ],
+          "computed_answer": "67"
+        },
+        {
+          "id": "train-0-92",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1"
+        },
+        {
+          "id": "train-0-93",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 23 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 141,
+              "possible_other_min": 0,
+              "possible_other_max": 59
+            }
+          ],
+          "computed_answer": "178"
+        },
+        {
+          "id": "train-0-94",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines has 7 more than 2 times as many jars of honey as Priya, and gives all of them to Priya",
+              "required": 201,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ines has 14 more than 2 times as many jars of honey as Priya, and gives all of them to Priya",
+              "required": 610,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1016"
+        },
+        {
+          "id": "train-0-95",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "42"
+        },
+        {
+          "id": "train-0-96",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-97",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "17"
+        },
+        {
+          "id": "train-0-98",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Rosa has 23 more than 2 times as many notebooks as Mateo, and gives all of them to Mateo",
+              "required": 25,
+              "possible_other_min": 374,
+              "possible_other_max": 374
+            },
+            {
+              "sentence": "Rosa gives Mateo 98 notebooks",
+              "required": 98,
+              "possible_other_max": 8
+            }
+          ],
+          "computed_answer": "145"
+        },
+        {
+          "id": "train-0-99",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "120"
+        },
+        {
+          "id": "train-0-100",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 25 more than 2 times as many apples as Lena, and gives all of them to Lena",
+              "required": 2357,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3523"
+        },
+        {
+          "id": "train-0-101",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "100"
+        },
+        {
+          "id": "train-0-102",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "486"
+        },
+        {
+          "id": "train-0-103",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "411"
+        },
+        {
+          "id": "train-0-104",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "73"
+        },
+        {
+          "id": "train-0-105",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Omar has 11 more than 3 times as many bolts as Lena, and gives all of them to Lena",
+              "required": 20,
+              "possible_other_min": 149,
+              "possible_other_max": 149
+            }
+          ],
+          "computed_answer": "23"
+        },
+        {
+          "id": "train-0-106",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Hana has 29 more than 3 times as many seedlings as Ines, and gives all of them to Ines",
+              "required": 38,
+              "possible_other_min": 0,
+              "possible_other_max": 4
+            },
+            {
+              "sentence": "Hana gives Ines 70 seedlings",
+              "required": 70,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1221"
+        },
+        {
+          "id": "train-0-107",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "448"
+        },
+        {
+          "id": "train-0-108",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran gives Zoltan 84 postcards",
+              "required": 84,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "151"
+        },
+        {
+          "id": "train-0-109",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "270"
+        },
+        {
+          "id": "train-0-110",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1279"
+        },
+        {
+          "id": "train-0-111",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "59"
+        },
+        {
+          "id": "train-0-112",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran has 2 more than 3 times as many bags of rice as Jonas, and gives all of them to Jonas",
+              "required": 95,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "126"
+        },
+        {
+          "id": "train-0-113",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 13 more than 2 times as many books as Kofi, and gives all of them to Kofi",
+              "required": 745,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "390"
+        },
+        {
+          "id": "train-0-114",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "730"
+        },
+        {
+          "id": "train-0-115",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "800"
+        },
+        {
+          "id": "train-0-116",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 1 more than 2 times as many jars of honey as Hana, and gives all of them to Hana",
+              "required": 465,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "61"
+        },
+        {
+          "id": "train-0-117",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Nadia has 22 more than 2 times as many jars of honey as Zoltan, and gives all of them to Zoltan",
+              "required": 70,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3"
+        },
+        {
+          "id": "train-0-118",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "64"
+        },
+        {
+          "id": "train-0-119",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "314"
+        }
+      ]
+    },
+    "round1-distill.jsonl": {
+      "total": 71,
+      "contradictions": 20,
+      "items": [
+        {
+          "id": "train-0-3",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 1 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 460,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Elif has 2 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 1841,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "958"
+        },
+        {
+          "id": "train-0-9",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 13 more than 3 times as many tiles as Farah, and gives all of them to Farah",
+              "required": 2359,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1000"
+        },
+        {
+          "id": "train-0-10",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3"
+        },
+        {
+          "id": "train-0-12",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "799"
+        },
+        {
+          "id": "train-0-13",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "785"
+        },
+        {
+          "id": "train-0-14",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "6995"
+        },
+        {
+          "id": "train-0-15",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "44"
+        },
+        {
+          "id": "train-0-17",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1625"
+        },
+        {
+          "id": "train-0-20",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "20"
+        },
+        {
+          "id": "train-0-21",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "23"
+        },
+        {
+          "id": "train-0-22",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "76"
+        },
+        {
+          "id": "train-0-23",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines gives Dmitri 113 notebooks",
+              "required": 113,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "217"
+        },
+        {
+          "id": "train-0-24",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "34"
+        },
+        {
+          "id": "train-0-25",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "21"
+        },
+        {
+          "id": "train-0-26",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "290"
+        },
+        {
+          "id": "train-0-30",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-31",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-33",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen gives Nadia 86 bolts",
+              "required": 86,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1066"
+        },
+        {
+          "id": "train-0-34",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "207"
+        },
+        {
+          "id": "train-0-36",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran has 30 more than 3 times as many jars of honey as Sven, and gives all of them to Sven",
+              "required": 279,
+              "possible_other_min": 0,
+              "possible_other_max": 83
+            }
+          ],
+          "computed_answer": "362"
+        },
+        {
+          "id": "train-0-37",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Zoltan has 26 more than 3 times as many apples as Uma, and gives all of them to Uma",
+              "required": 611,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "986"
+        },
+        {
+          "id": "train-0-39",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "282"
+        },
+        {
+          "id": "train-0-40",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "8"
+        },
+        {
+          "id": "train-0-42",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "63"
+        },
+        {
+          "id": "train-0-43",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 21 more than 2 times as many candles as Quentin, and gives all of them to Quentin",
+              "required": 2661,
+              "possible_other_min": 0,
+              "possible_other_max": 264
+            }
+          ],
+          "computed_answer": "3115"
+        },
+        {
+          "id": "train-0-45",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ada has 21 more than 2 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 207,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ada has 29 more than 3 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 929,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3570"
+        },
+        {
+          "id": "train-0-46",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "148"
+        },
+        {
+          "id": "train-0-47",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 11 more than 2 times as many batteries as Yara, and gives all of them to Yara",
+              "required": 171,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "753"
+        },
+        {
+          "id": "train-0-49",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Uma gives Wen 57 seedlings",
+              "required": 57,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "61"
+        },
+        {
+          "id": "train-0-51",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "4"
+        },
+        {
+          "id": "train-0-52",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3276"
+        },
+        {
+          "id": "train-0-55",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Quentin has 9 more than 3 times as many postcards as Uma, and gives all of them to Uma",
+              "required": 228,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "301"
+        },
+        {
+          "id": "train-0-56",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "355"
+        },
+        {
+          "id": "train-0-57",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "22"
+        },
+        {
+          "id": "train-0-58",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "16"
+        },
+        {
+          "id": "train-0-59",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 6 more than 3 times as many trading cards as Dmitri, and gives all of them to Dmitri",
+              "required": 180,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "2856"
+        },
+        {
+          "id": "train-0-60",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 28 more than 2 times as many postcards as Dmitri, and gives all of them to Dmitri",
+              "required": 456,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "285"
+        },
+        {
+          "id": "train-0-61",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 13 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 681,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Mateo has 8 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 2038,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3053"
+        },
+        {
+          "id": "train-0-66",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "2395"
+        },
+        {
+          "id": "train-0-67",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "399"
+        },
+        {
+          "id": "train-0-68",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "31"
+        },
+        {
+          "id": "train-0-69",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "13"
+        },
+        {
+          "id": "train-0-70",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "35"
+        },
+        {
+          "id": "train-0-71",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-73",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "9758"
+        },
+        {
+          "id": "train-0-74",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Jonas has 24 more than 2 times as many spools of thread as Omar, and gives all of them to Omar",
+              "required": 132,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-75",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "124"
+        },
+        {
+          "id": "train-0-79",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "40"
+        },
+        {
+          "id": "train-0-82",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "114"
+        },
+        {
+          "id": "train-0-84",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-87",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1218"
+        },
+        {
+          "id": "train-0-89",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 4 more than 3 times as many stamps as Tariq, and gives all of them to Tariq",
+              "required": 1204,
+              "possible_other_min": 0,
+              "possible_other_max": 40
+            }
+          ],
+          "computed_answer": "1604"
+        },
+        {
+          "id": "train-0-91",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Lena has 26 more than 3 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 35,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Lena has 10 more than 2 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 48,
+              "possible_other_min": 0,
+              "possible_other_max": 19
+            }
+          ],
+          "computed_answer": "67"
+        },
+        {
+          "id": "train-0-92",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1"
+        },
+        {
+          "id": "train-0-93",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 23 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 141,
+              "possible_other_min": 0,
+              "possible_other_max": 59
+            }
+          ],
+          "computed_answer": "178"
+        },
+        {
+          "id": "train-0-95",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "42"
+        },
+        {
+          "id": "train-0-96",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-97",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "17"
+        },
+        {
+          "id": "train-0-99",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "120"
+        },
+        {
+          "id": "train-0-100",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 25 more than 2 times as many apples as Lena, and gives all of them to Lena",
+              "required": 2357,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3523"
+        },
+        {
+          "id": "train-0-101",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "100"
+        },
+        {
+          "id": "train-0-102",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "486"
+        },
+        {
+          "id": "train-0-103",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "411"
+        },
+        {
+          "id": "train-0-107",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "448"
+        },
+        {
+          "id": "train-0-109",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "270"
+        },
+        {
+          "id": "train-0-110",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1279"
+        },
+        {
+          "id": "train-0-114",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "730"
+        },
+        {
+          "id": "train-0-115",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "800"
+        },
+        {
+          "id": "train-0-116",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 1 more than 2 times as many jars of honey as Hana, and gives all of them to Hana",
+              "required": 465,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "61"
+        },
+        {
+          "id": "train-0-118",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "64"
+        },
+        {
+          "id": "train-0-119",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "314"
+        }
+      ]
+    },
+    "round2-distill.jsonl": {
+      "total": 76,
+      "contradictions": 26,
+      "items": [
+        {
+          "id": "train-0-84",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-56",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "355"
+        },
+        {
+          "id": "train-0-3",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Elif has 1 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 460,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Elif has 2 more than 3 times as many apples as Ines, and gives all of them to Ines",
+              "required": 1841,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "958"
+        },
+        {
+          "id": "train-0-100",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 25 more than 2 times as many apples as Lena, and gives all of them to Lena",
+              "required": 2357,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3523"
+        },
+        {
+          "id": "train-0-115",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "800"
+        },
+        {
+          "id": "train-0-20",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "20"
+        },
+        {
+          "id": "train-0-31",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "65"
+        },
+        {
+          "id": "train-0-13",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "785"
+        },
+        {
+          "id": "train-0-97",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "17"
+        },
+        {
+          "id": "train-0-93",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 23 more than 2 times as many notebooks as Omar, and gives all of them to Omar",
+              "required": 141,
+              "possible_other_min": 0,
+              "possible_other_max": 59
+            }
+          ],
+          "computed_answer": "178"
+        },
+        {
+          "id": "train-0-110",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1279"
+        },
+        {
+          "id": "train-0-42",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "63"
+        },
+        {
+          "id": "train-0-63",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Chiara has 12 more than 2 times as many seedlings as Mateo, and gives all of them to Mateo",
+              "required": 756,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Chiara has 29 more than 2 times as many seedlings as Mateo, and gives all of them to Mateo",
+              "required": 123,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "170"
+        },
+        {
+          "id": "train-0-45",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ada has 21 more than 2 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 207,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ada has 29 more than 3 times as many seedlings as Wen, and gives all of them to Wen",
+              "required": 929,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3570"
+        },
+        {
+          "id": "train-0-46",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "148"
+        },
+        {
+          "id": "train-0-53",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1884"
+        },
+        {
+          "id": "train-0-71",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-25",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "21"
+        },
+        {
+          "id": "train-0-70",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "35"
+        },
+        {
+          "id": "train-0-60",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 28 more than 2 times as many postcards as Dmitri, and gives all of them to Dmitri",
+              "required": 456,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "285"
+        },
+        {
+          "id": "train-0-34",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "207"
+        },
+        {
+          "id": "train-0-107",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "448"
+        },
+        {
+          "id": "train-0-14",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "6995"
+        },
+        {
+          "id": "train-0-112",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran has 2 more than 3 times as many bags of rice as Jonas, and gives all of them to Jonas",
+              "required": 95,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "126"
+        },
+        {
+          "id": "train-0-23",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines gives Dmitri 113 notebooks",
+              "required": 113,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "217"
+        },
+        {
+          "id": "train-0-47",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 11 more than 2 times as many batteries as Yara, and gives all of them to Yara",
+              "required": 171,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "753"
+        },
+        {
+          "id": "train-0-96",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-103",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "411"
+        },
+        {
+          "id": "train-0-67",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "399"
+        },
+        {
+          "id": "train-0-68",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "31"
+        },
+        {
+          "id": "train-0-117",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Nadia has 22 more than 2 times as many jars of honey as Zoltan, and gives all of them to Zoltan",
+              "required": 70,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3"
+        },
+        {
+          "id": "train-0-74",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Jonas has 24 more than 2 times as many spools of thread as Omar, and gives all of them to Omar",
+              "required": 132,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "93"
+        },
+        {
+          "id": "train-0-91",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Lena has 26 more than 3 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 35,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Lena has 10 more than 2 times as many notebooks as Wen, and gives all of them to Wen",
+              "required": 48,
+              "possible_other_min": 0,
+              "possible_other_max": 19
+            }
+          ],
+          "computed_answer": "67"
+        },
+        {
+          "id": "train-0-59",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Sven has 6 more than 3 times as many trading cards as Dmitri, and gives all of them to Dmitri",
+              "required": 180,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "2856"
+        },
+        {
+          "id": "train-0-57",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "22"
+        },
+        {
+          "id": "train-0-39",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "282"
+        },
+        {
+          "id": "train-0-102",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "486"
+        },
+        {
+          "id": "train-0-89",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Farah has 4 more than 3 times as many stamps as Tariq, and gives all of them to Tariq",
+              "required": 1204,
+              "possible_other_min": 0,
+              "possible_other_max": 40
+            }
+          ],
+          "computed_answer": "1604"
+        },
+        {
+          "id": "train-0-116",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 1 more than 2 times as many jars of honey as Hana, and gives all of them to Hana",
+              "required": 465,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "61"
+        },
+        {
+          "id": "train-0-43",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 21 more than 2 times as many candles as Quentin, and gives all of them to Quentin",
+              "required": 2661,
+              "possible_other_min": 0,
+              "possible_other_max": 264
+            }
+          ],
+          "computed_answer": "3115"
+        },
+        {
+          "id": "train-0-33",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Wen gives Nadia 86 bolts",
+              "required": 86,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1066"
+        },
+        {
+          "id": "train-0-73",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "9758"
+        },
+        {
+          "id": "train-0-114",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "730"
+        },
+        {
+          "id": "train-0-66",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "2395"
+        },
+        {
+          "id": "train-0-52",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3276"
+        },
+        {
+          "id": "train-0-54",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Yara has 29 more than 2 times as many spools of thread as Priya, and gives all of them to Priya",
+              "required": 185,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "263"
+        },
+        {
+          "id": "train-0-55",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Quentin has 9 more than 3 times as many postcards as Uma, and gives all of them to Uma",
+              "required": 228,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "301"
+        },
+        {
+          "id": "train-0-10",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "3"
+        },
+        {
+          "id": "train-0-40",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "8"
+        },
+        {
+          "id": "train-0-26",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "290"
+        },
+        {
+          "id": "train-0-90",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Chiara has 14 more than 2 times as many bolts as Zoltan, and gives all of them to Zoltan",
+              "required": 108,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "208"
+        },
+        {
+          "id": "train-0-99",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "120"
+        },
+        {
+          "id": "train-0-75",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "124"
+        },
+        {
+          "id": "train-0-15",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "44"
+        },
+        {
+          "id": "train-0-111",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "59"
+        },
+        {
+          "id": "train-0-81",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "24390"
+        },
+        {
+          "id": "train-0-9",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Bruno has 13 more than 3 times as many tiles as Farah, and gives all of them to Farah",
+              "required": 2359,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1000"
+        },
+        {
+          "id": "train-0-37",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Zoltan has 26 more than 3 times as many apples as Uma, and gives all of them to Uma",
+              "required": 611,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "986"
+        },
+        {
+          "id": "train-0-8",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "359"
+        },
+        {
+          "id": "train-0-86",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "56"
+        },
+        {
+          "id": "train-0-119",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "314"
+        },
+        {
+          "id": "train-0-19",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Hana has 6 more than 2 times as many apples as Priya, and gives all of them to Priya",
+              "required": 1020,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Hana has 20 more than 3 times as many apples as Priya, and gives all of them to Priya",
+              "required": 29,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "32"
+        },
+        {
+          "id": "train-0-101",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "100"
+        },
+        {
+          "id": "train-0-58",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "16"
+        },
+        {
+          "id": "train-0-17",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1625"
+        },
+        {
+          "id": "train-0-12",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "799"
+        },
+        {
+          "id": "train-0-36",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Goran has 30 more than 3 times as many jars of honey as Sven, and gives all of them to Sven",
+              "required": 279,
+              "possible_other_min": 0,
+              "possible_other_max": 83
+            }
+          ],
+          "computed_answer": "362"
+        },
+        {
+          "id": "train-0-61",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Mateo has 13 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 681,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Mateo has 8 more than 2 times as many trading cards as Quentin, and gives all of them to Quentin",
+              "required": 2038,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "3053"
+        },
+        {
+          "id": "train-0-109",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "270"
+        },
+        {
+          "id": "train-0-79",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "40"
+        },
+        {
+          "id": "train-0-92",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "1"
+        },
+        {
+          "id": "train-0-95",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "42"
+        },
+        {
+          "id": "train-0-21",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "23"
+        },
+        {
+          "id": "train-0-30",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "70"
+        },
+        {
+          "id": "train-0-94",
+          "status": "contradiction",
+          "contradictions": [
+            {
+              "sentence": "Ines has 7 more than 2 times as many jars of honey as Priya, and gives all of them to Priya",
+              "required": 201,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            },
+            {
+              "sentence": "Ines has 14 more than 2 times as many jars of honey as Priya, and gives all of them to Priya",
+              "required": 610,
+              "possible_other_min": 0,
+              "possible_other_max": 0
+            }
+          ],
+          "computed_answer": "1016"
+        },
+        {
+          "id": "train-0-24",
+          "status": "not_proven_contradictory",
+          "contradictions": [],
+          "computed_answer": "34"
+        }
+      ]
+    }
+  },
+  "evaluation_chains": {
+    "validation-2026-12-04-42-0": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Ada has 9 more than 3 times as many postcards as Uma, and gives all of them to Uma",
+          "required": 15,
+          "possible_other_min": 60,
+          "possible_other_max": 62
+        },
+        {
+          "sentence": "Ada has 30 more than 3 times as many postcards as Uma, and gives all of them to Uma",
+          "required": 81,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "588"
+    },
+    "validation-2026-12-04-42-1": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "3"
+    },
+    "validation-2026-12-04-42-2": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Zoltan has 15 more than 3 times as many spools of thread as Sven, and gives all of them to Sven",
+          "required": 255,
+          "possible_other_min": 137,
+          "possible_other_max": 137
+        }
+      ],
+      "computed_answer": "3844"
+    },
+    "validation-2026-12-04-42-3": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "981"
+    },
+    "validation-2026-12-04-42-4": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "22"
+    },
+    "validation-2026-12-04-42-5": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Yara gives Hana 103 tiles",
+          "required": 103,
+          "possible_other_max": 75
+        }
+      ],
+      "computed_answer": "504"
+    },
+    "validation-2026-12-04-42-6": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "94"
+    },
+    "validation-2026-12-04-42-7": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "4572"
+    },
+    "validation-2026-12-04-42-8": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Sven has 14 more than 2 times as many books as Priya, and gives all of them to Priya",
+          "required": 870,
+          "possible_other_min": 0,
+          "possible_other_max": 31
+        }
+      ],
+      "computed_answer": "1298"
+    },
+    "validation-2026-12-04-42-9": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "1500"
+    },
+    "validation-2026-12-04-42-10": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "141"
+    },
+    "validation-2026-12-04-42-11": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "110"
+    },
+    "validation-2026-12-04-42-12": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "181"
+    },
+    "validation-2026-12-04-42-13": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "21"
+    },
+    "validation-2026-12-04-42-14": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Zoltan has 16 more than 2 times as many candles as Jonas, and gives all of them to Jonas",
+          "required": 420,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "993"
+    },
+    "validation-2026-12-04-42-15": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Chiara gives Viktor 35 apples",
+          "required": 35,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Chiara gives Viktor 38 apples",
+          "required": 38,
+          "possible_other_max": -35
+        },
+        {
+          "sentence": "Chiara has 28 more than 3 times as many apples as Viktor, and gives all of them to Viktor",
+          "required": 706,
+          "possible_other_min": 0,
+          "possible_other_max": -73
+        }
+      ],
+      "computed_answer": "932"
+    },
+    "validation-2026-12-04-42-16": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "816"
+    },
+    "validation-2026-12-04-42-17": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "174"
+    },
+    "validation-2026-12-04-42-18": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "22100"
+    },
+    "validation-2026-12-04-42-19": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "15960"
+    },
+    "validation-2026-12-04-42-20": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Elif has 13 more than 3 times as many bolts as Tariq, and gives all of them to Tariq",
+          "required": 337,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "445"
+    },
+    "validation-2026-12-04-42-21": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Quentin has 26 more than 2 times as many candles as Yara, and gives all of them to Yara",
+          "required": 506,
+          "possible_other_min": 27,
+          "possible_other_max": 27
+        }
+      ],
+      "computed_answer": "746"
+    },
+    "validation-2026-12-04-42-22": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Sven has 14 more than 2 times as many trading cards as Mateo, and gives all of them to Mateo",
+          "required": 558,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Sven has 16 more than 2 times as many trading cards as Mateo, and gives all of them to Mateo",
+          "required": 1676,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Sven has 18 more than 3 times as many trading cards as Mateo, and gives all of them to Mateo",
+          "required": 1092,
+          "possible_other_min": 0,
+          "possible_other_max": 358
+        },
+        {
+          "sentence": "Sven gives Mateo 8 trading cards",
+          "required": 8,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Sven gives Mateo 107 trading cards",
+          "required": 107,
+          "possible_other_max": -8
+        }
+      ],
+      "computed_answer": "1260"
+    },
+    "validation-2026-12-04-42-23": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Ines has 25 more than 3 times as many batteries as Chiara, and gives all of them to Chiara",
+          "required": 829,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "4832"
+    },
+    "validation-2026-12-04-42-24": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Lena has 19 more than 2 times as many spools of thread as Sven, and gives all of them to Sven",
+          "required": 185,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Lena has 20 more than 2 times as many spools of thread as Sven, and gives all of them to Sven",
+          "required": 166,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Lena has 7 more than 2 times as many spools of thread as Sven, and gives all of them to Sven",
+          "required": 485,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "48425"
+    },
+    "validation-2026-12-04-42-25": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "133"
+    },
+    "validation-2026-12-04-42-26": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "81"
+    },
+    "validation-2026-12-04-42-27": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Ada has 18 more than 2 times as many spools of thread as Yara, and gives all of them to Yara",
+          "required": 360,
+          "possible_other_min": 0,
+          "possible_other_max": 93
+        }
+      ],
+      "computed_answer": "55"
+    },
+    "validation-2026-12-04-42-28": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "143"
+    },
+    "validation-2026-12-04-42-29": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Elif has 2 more than 2 times as many batteries as Ines, and gives all of them to Ines",
+          "required": 8,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        },
+        {
+          "sentence": "Elif has 29 more than 2 times as many batteries as Ines, and gives all of them to Ines",
+          "required": 51,
+          "possible_other_min": 0,
+          "possible_other_max": 0
+        }
+      ],
+      "computed_answer": "62"
+    },
+    "validation-2026-12-04-42-30": {
+      "status": "not_proven_contradictory",
+      "contradictions": [],
+      "computed_answer": "100"
+    },
+    "validation-2026-12-04-42-31": {
+      "status": "contradiction",
+      "contradictions": [
+        {
+          "sentence": "Goran has 14 more than 3 times as many stamps as Nadia, and gives all of them to Nadia",
+          "required": 986,
+          "possible_other_min": 100,
+          "possible_other_max": 100
+        }
+      ],
+      "computed_answer": "3930"
+    }
+  },
+  "rescore_3072": {
+    "arithmetic_chains": {
+      "n": 18,
+      "base_correct": 15,
+      "candidate_correct": 18,
+      "base_mean_tokens": 1306.1666666666667,
+      "candidate_mean_tokens": 369.6666666666667,
+      "caveat": "Selected after inspecting questions and outputs; descriptive only. No contradiction detected does not certify a question."
+    },
+    "gsm8k_test": {
+      "n": 16,
+      "base_correct": 16,
+      "candidate_correct": 16,
+      "base_mean_tokens": 314.875,
+      "candidate_mean_tokens": 146.25,
+      "caveat": "Selected after inspecting questions and outputs; descriptive only. No contradiction detected does not certify a question."
+    },
+    "operational_transfer": {
+      "n": 16,
+      "base_correct": 16,
+      "candidate_correct": 16,
+      "base_mean_tokens": 325.3125,
+      "candidate_mean_tokens": 178.125,
+      "caveat": "Selected after inspecting questions and outputs; descriptive only. No contradiction detected does not certify a question."
+    }
+  },
+  "key_correction": {
+    "id": "gsm8k-test-1309",
+    "original": "2280",
+    "corrected": "2180",
+    "calculation": "430 + (430 + 320) + 300 + (300 + 400)"
+  },
+  "limitations": [
+    "Contradiction detection bounds the second person\u2019s holdings; a passing row is not guaranteed valid.",
+    "Training sets can share IDs; counts are per file.",
+    "Rescoring is a post-hoc subset and not an independent evaluation."
+  ]
+}

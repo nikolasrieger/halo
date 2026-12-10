@@ -1,0 +1,43 @@
+{
+  "chain_generator_sha256": "0263cba1a020b5a971239551d46c9ee47695cf41d7107d40c1ba80db103d36ab",
+  "counts": {
+    "arithmetic_chains": 32,
+    "gsm8k_test": 16,
+    "operational_transfer": 16
+  },
+  "gsm8k": {
+    "indices": [
+      51,
+      61,
+      65,
+      178,
+      191,
+      209,
+      228,
+      285,
+      447,
+      457,
+      501,
+      563,
+      864,
+      1116,
+      1209,
+      1309
+    ],
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "selection": "sorted(random.Random(42).sample(range(1319), 16))",
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl"
+  },
+  "items_sha256": "beb0faf430a66983082ece71bfac0b23cc3d7230eb74306abdaddea65dae6082",
+  "limitations": [
+    "Arithmetic-chain items share the training generator's template families.",
+    "GSM8K may have appeared in the base model's pretraining data; that overlap is unknown.",
+    "Operational transfer covers four arithmetic formats and is not a general capability test.",
+    "Sixteen-item transfer subsets have substantial sampling uncertainty."
+  ],
+  "prepare_sha256": "b48aef6d51ece3f9f3986ed58a3b6f1598d8c08cb49fe430f1a99780585a48f0",
+  "seed": 42,
+  "split": "validation-2026-12-04",
+  "version": 1
+}

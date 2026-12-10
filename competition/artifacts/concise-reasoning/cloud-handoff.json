@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "recorded": 1796370707.019938,
+  "controller_app": "ap-eekZR6O8ODKWFBVvbpKY3k",
+  "preflight_app": "ap-4nibgJgFTDzEbcx2PkSws2",
+  "cloud_job_record": "concise-validation-20261204/11fdcf72-e18e-4c09-842d-7d8accedfee2.job.json",
+  "volume": "halo-runs",
+  "output_directory": "concise-validation-20261204",
+  "state_at_handoff": "CPU control still running; cloud controller active and waiting. No GPU result yet.",
+  "gpu_function_timeout_seconds": 3000,
+  "gpu_max_containers": 1,
+  "gpu_retries": 0,
+  "total_budget_usd": 6,
+  "function_compute_upper_estimate_usd": 4.67,
+  "resume_note": "Cloud controller schedules validate only when baseline/head conventions comparison has no new failures. Mac is not needed. Read exit.json for actual validation outcome."
+}

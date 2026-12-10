@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "policy": "thinkingmachines/Inkling-2-Mini",
+  "distill_rows": 71,
+  "samples": 352,
+  "accuracy": 0.6051136363636364,
+  "mean_tokens": 799.5426136363636,
+  "mean_tokens_correct": 653.0657276995305
+}

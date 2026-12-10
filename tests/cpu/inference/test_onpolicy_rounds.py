@@ -18,8 +18,8 @@ from halo.entrypoints.onpolicy_rounds import (
     build_distill_rows,
     reply_plain_text,
     run_rounds,
-    split_reply,
 )
+from halo.inference.replies import split_reply
 
 
 def _arg(command, flag):

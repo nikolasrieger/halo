@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "frozen_at": "2026-12-04T07:24:44.134224+00:00",
+  "items_sha256": "beb0faf430a66983082ece71bfac0b23cc3d7230eb74306abdaddea65dae6082",
+  "checkpoint": "/mnt/halo/final/rounds2/round_1/merged",
+  "baseline": "thinkingmachines/Inkling-2-Mini",
+  "count": 64,
+  "seed": 0,
+  "temperature": 0.6,
+  "top_p": 1.0,
+  "max_new_tokens": 3072,
+  "batch_size": 64,
+  "instruction": "Reasoning: concise. Think only as much as the problem needs.",
+  "budgets": [
+    256,
+    512,
+    1024,
+    2048,
+    3072
+  ],
+  "primary_comparisons": [
+    "Accuracy and unfinished fraction at 3072 tokens, reported by suite",
+    "Mean tokens over all replies, including capped replies",
+    "Paired successes and regressions, reported by suite"
+  ],
+  "decision": "No training or checkpoint changes in this run. Keep all results. No tuning to validation outcomes.",
+  "budget": {
+    "total_authorized_usd": 6,
+    "gpu": "H200",
+    "gpu_function_timeout_seconds": 3000,
+    "automatic_retries": 0,
+    "max_gpu_containers": 1,
+    "estimated_max_function_compute_usd": 4.67,
+    "reserve_for_startup_checks_and_storage_usd": 1.33
+  },
+  "limitations": [
+    "Single generation seed and small sample; no accuracy-preservation equivalence claim.",
+    "3072 is a finite cap, not uncapped accuracy.",
+    "GSM8K pretraining contamination is unknown.",
+    "No general knowledge, instruction following, or tool-use regression suite in this budget.",
+    "Batched generation seconds do not measure interactive latency."
+  ]
+}
